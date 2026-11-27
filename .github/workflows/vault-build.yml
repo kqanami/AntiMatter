@@ -33,7 +33,12 @@ jobs:
         working-directory: learning/week-09
         run: |
           cargo test --locked
-          cargo build-sbf --tools-version v1.51 -- --locked
+          tools_dir="$HOME/.cache/solana/v1.57/platform-tools"
+          if [ ! -x "$tools_dir/rust/bin/rustc" ]; then
+            mkdir -p "$tools_dir"
+            curl -fLSs --retry 3 https://github.com/anza-xyz/platform-tools/releases/download/v1.57/platform-tools-linux-x86_64.tar.bz2 | tar -xj -C "$tools_dir"
+          fi
+          cargo build-sbf --tools-version v1.57 -- --locked
           mkdir -p target/idl
           anchor idl build -o target/idl/antimatter_vault.json
           node -e 'const fs = require("node:fs"); const idl = require("./target/idl/antimatter_vault.json"); const source = fs.readFileSync("programs/antimatter_vault/src/lib.rs", "utf8"); if (!source.includes(`declare_id!("${idl.address}")`)) throw new Error("Program ID mismatch");'
