@@ -42,10 +42,13 @@ jobs:
           mkdir -p target/idl
           anchor idl build -o target/idl/antimatter_vault.json
           node -e 'const fs = require("node:fs"); const idl = require("./target/idl/antimatter_vault.json"); const source = fs.readFileSync("programs/antimatter_vault/src/lib.rs", "utf8"); if (!source.includes(`declare_id!("${idl.address}")`)) throw new Error("Program ID mismatch");'
+      - name: Execute deposits, withdrawals, and Raydium CPI in LiteSVM
+        run: pnpm exec tsx learning/week-10/verify-local.ts learning/week-09/target/deploy/antimatter_vault.so learning/week-09/target/vault-local-proof.json
       - uses: actions/upload-artifact@v4
         with:
           name: antimatter-vault-sbf
           path: |
             learning/week-09/target/deploy/antimatter_vault.so
             learning/week-09/target/idl/antimatter_vault.json
+            learning/week-09/target/vault-local-proof.json
           if-no-files-found: error

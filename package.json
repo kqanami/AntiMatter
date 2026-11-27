@@ -20,7 +20,10 @@
     "learning:verify-program": "tsx scripts/learning/verify-program.ts",
     "learning:idl": "node scripts/learning/generate-idl.mjs",
     "learning:prepare": "node scripts/learning/prepare-program.mjs",
-    "learning:idl:sync": "node scripts/learning/sync-built-idl.mjs"
+    "learning:idl:sync": "node scripts/learning/sync-built-idl.mjs",
+    "vault:pool": "tsx learning/week-11/create-pool.ts",
+    "vault:market": "tsx learning/week-13/market-cli.ts",
+    "vault:demo": "tsx learning/week-14/demo.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "1.2.0",
@@ -46,6 +49,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0",
+    "@solana/kit": "8.6.0",
     "@types/bn.js": "^5.2.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",

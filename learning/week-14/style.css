@@ -1,0 +1,42 @@
+@import '@fontsource-variable/manrope';
+
+:root {
+  font: 16px 'Manrope Variable', system-ui, sans-serif;
+  color: #f7f7f7;
+  background: #090909;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+a:hover { color: #c7c7c7; }
+.shell { width: min(100% - 2rem, 56rem); margin: auto; padding: 1.5rem 0 3rem; }
+.bar, .section-title, .inline, .tabs { display: flex; gap: .65rem; align-items: center; }
+.bar, .section-title { justify-content: space-between; flex-wrap: wrap; }
+.bar a { text-decoration: none; font-weight: 800; letter-spacing: .08em; }
+.bar span, .hint, .intro, footer { color: #b9b9b9; }
+h1 { margin: 2.5rem 0 0; font-size: clamp(3.75rem, 11vw, 7rem); line-height: .95; letter-spacing: -.07em; }
+h2 { margin: 0 0 .75rem; font-size: 1.5rem; letter-spacing: -.04em; }
+p { line-height: 1.55; }
+.intro { margin: 1rem 0 2rem; }
+section, footer { margin-top: 1rem; padding: 1rem; background: #151515; border-radius: 5px; }
+footer { background: transparent; padding-left: 0; }
+label { display: block; margin: 0 0 .35rem; font-weight: 700; }
+button, input { border: 0; border-radius: 4px; padding: .7rem .9rem; font: inherit; }
+input { background: #242424; color: #fff; min-width: 0; flex: 1 1 12rem; }
+button { background: #fff; color: #111; font-weight: 750; cursor: pointer; }
+button.secondary, .tabs button { background: #333; color: white; }
+button[aria-pressed='true'] { background: #fff; color: #111; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid #ddd; outline-offset: 3px; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .45rem; margin: 1rem 0; }
+.metric { padding: .8rem; border-radius: 4px; background: #222; }
+dt { color: #bbb; font-size: .85rem; }
+dd { margin: .3rem 0 0; overflow-wrap: anywhere; font-size: 1.15rem; font-weight: 750; }
+.address, .hint code { overflow-wrap: anywhere; }
+.feedback { background: #262626; padding: .7rem .9rem; border-radius: 4px; overflow-wrap: anywhere; }
+.order { margin: .9rem 0; }
+.order > button { margin-top: .75rem; }
+.activity { padding: 0; list-style: none; }
+.activity li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding: .6rem 0; }
+@media (max-width: 34rem) { .inline { flex-wrap: wrap; } }
