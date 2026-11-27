@@ -94,7 +94,7 @@ pnpm start:lan
 
 Для Solana Devnet откройте кошелёк, выберите Solana Devnet и запросите тестовые SOL. Если встроенный faucet недоступен, используйте <https://faucet.solana.com/> с адресом кошелька. Фактическое зачисление проверяется по RPC и транзакции, предложение Nearby само по себе не считается оплатой.
 
-## iPhone через Mac друга, бесплатно
+## iPhone
 
 Актуальный архив проекта — `release/ANTIMATTER-iOS-Xcode.zip`; старый `ARM-Tranzit-iOS-Xcode.zip` устарел. Распакуйте новый архив на Mac и откройте `App/App.xcodeproj` в Xcode. В Xcode → Settings → Accounts добавьте свой Apple Account. В target **App** → Signing & Capabilities включите **Automatically manage signing**, выберите Personal Team и при необходимости замените Bundle Identifier на уникальный. Подключите iPhone 12 Pro или iPhone 15 к Mac для **первой установки**, выберите его как Run Destination и нажмите Run. На телефоне подтвердите доверие к компьютеру и включите Developer Mode по подсказке Xcode. После установки кабель для повседневной работы Nearby не нужен.
 
