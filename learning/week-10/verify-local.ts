@@ -140,9 +140,13 @@ execute('Seed market liquidity via Raydium', admin, [ClmmInstrument.openPosition
   lower, upper, start(lower), start(upper), new BN('10000000000'), new BN('1000000000'), new BN('1000000000'), 'no-create',
 )], [seedNft]);
 execute('Bind custodial Vault to the pool', admin, [bindPoolIx(vault, await getVault(vault), b.publicKey, pool)]);
-const ticks = [array(0), array(start(lower))];
-const getSwap = (amount: bigint, minOut: bigint, aToB: boolean) =>
-  getVault(vault).then(state => swapIx(vault, state, poolData(), amount, minOut, aToB, ticks));
+const getSwap = (amount: bigint, minOut: bigint, aToB: boolean) => getVault(vault).then(state => {
+  const poolState = poolData();
+  const input = aToB ? state.mint : state.pairMint;
+  const decreasing = poolState.mintA.equals(input);
+  const ticks = decreasing ? [array(0), array(start(lower))] : [array(start(lower)), array(0)];
+  return swapIx(vault, state, poolState, amount, minOut, aToB, ticks);
+});
 execute('Reject swap above 50% of A', admin, [await getSwap(350n * scale, 1n, true)], [], 'SwapLimit');
 const unauthorized = await getSwap(scale, 1n, true);
 unauthorized.keys[0] = rw(users[0].publicKey, true);

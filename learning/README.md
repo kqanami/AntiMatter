@@ -133,4 +133,4 @@ pnpm desktop
 pnpm exec tsx learning/week-10/verify-local.ts learning/week-09/target/deploy/antimatter_vault.so
 ```
 
-Для собственного развёртывания выберите Devnet, сохраните ключи в `.devnet/` и укажите публичный Program ID в `week-09/Anchor.toml`, `declare_id!` и `week-09/client.ts` до сборки. Затем выполните `solana program deploy <SBF> --program-id <PROGRAM_KEYPAIR> --keypair <VAULT_WALLET> --url devnet`. После развёртывания запустите `pnpm vault:pool`, добавьте в пул стартовую ликвидность и настройте демо по неделе 14.
+Для собственного развёртывания выберите Devnet, сохраните ключи в `.devnet/` и укажите публичный Program ID в `week-09/Anchor.toml`, `declare_id!` и `week-09/client.ts` до сборки. Затем выполните `solana program deploy <SBF> --program-id <PROGRAM_KEYPAIR> --keypair <VAULT_WALLET> --url devnet`. После развёртывания запустите `pnpm vault:pool`, внесите стартовую ликвидность через `pnpm vault:seed` и настройте демо по неделе 14.

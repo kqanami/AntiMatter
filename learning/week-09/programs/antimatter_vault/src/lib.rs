@@ -38,27 +38,55 @@ pub mod antimatter_vault {
         let a = ctx.accounts;
         require!(!a.vault.paused, VaultError::Paused);
         require!(!a.vault.in_market, VaultError::InMarket);
-        require!(a.user_asset.amount >= amount, VaultError::InsufficientAssets);
-        let (fee, net, shares) = deposit_quote(amount, a.mint.decimals, a.vault.assets, a.share_mint.supply)?;
+        require!(
+            a.user_asset.amount >= amount,
+            VaultError::InsufficientAssets
+        );
+        let (fee, net, shares) =
+            deposit_quote(amount, a.mint.decimals, a.vault.assets, a.share_mint.supply)?;
         require!(shares >= min_shares, VaultError::Slippage);
         let token_program = a.token_program.to_account_info();
         for (destination, units) in [(&a.fee_wallet, fee), (&a.custody, net)] {
-            token::transfer_checked(CpiContext::new(token_program.clone(), TransferChecked {
-                from: a.user_asset.to_account_info(),
-                mint: a.mint.to_account_info(),
-                to: destination.to_account_info(),
-                authority: a.user.to_account_info(),
-            }), units, a.mint.decimals)?;
+            token::transfer_checked(
+                CpiContext::new(
+                    token_program.clone(),
+                    TransferChecked {
+                        from: a.user_asset.to_account_info(),
+                        mint: a.mint.to_account_info(),
+                        to: destination.to_account_info(),
+                        authority: a.user.to_account_info(),
+                    },
+                ),
+                units,
+                a.mint.decimals,
+            )?;
         }
         let bump = [a.vault.bump];
         let signer = a.vault.seeds(&bump);
-        token::mint_to(CpiContext::new_with_signer(token_program, MintTo {
-            mint: a.share_mint.to_account_info(),
-            to: a.user_shares.to_account_info(),
-            authority: a.vault.to_account_info(),
-        }, &[&signer]), shares)?;
-        a.vault.assets = a.vault.assets.checked_add(net).ok_or(VaultError::Overflow)?;
-        emit!(VaultActivity { card: a.card.key(), kind: 0, assets: net, shares, fee });
+        token::mint_to(
+            CpiContext::new_with_signer(
+                token_program,
+                MintTo {
+                    mint: a.share_mint.to_account_info(),
+                    to: a.user_shares.to_account_info(),
+                    authority: a.vault.to_account_info(),
+                },
+                &[&signer],
+            ),
+            shares,
+        )?;
+        a.vault.assets = a
+            .vault
+            .assets
+            .checked_add(net)
+            .ok_or(VaultError::Overflow)?;
+        emit!(VaultActivity {
+            card: a.card.key(),
+            kind: 0,
+            assets: net,
+            shares,
+            fee
+        });
         Ok(())
     }
 
@@ -79,15 +107,43 @@ pub mod antimatter_vault {
         market::bind(ctx)
     }
 
-    pub fn swap<'info>(ctx: Context<'_, '_, 'info, 'info, Swap<'info>>, amount: u64, min_out: u64, a_to_b: bool) -> Result<()> {
+    pub fn swap<'info>(
+        ctx: Context<'_, '_, 'info, 'info, Swap<'info>>,
+        amount: u64,
+        min_out: u64,
+        a_to_b: bool,
+    ) -> Result<()> {
         market::swap(ctx, amount, min_out, a_to_b)
     }
 
-    pub fn open_position<'info>(ctx: Context<'_, '_, 'info, 'info, OpenPosition<'info>>, lower: i32, upper: i32, lower_start: i32, upper_start: i32, liquidity: u128, max_0: u64, max_1: u64) -> Result<()> {
-        market::open(ctx, lower, upper, lower_start, upper_start, liquidity, max_0, max_1)
+    pub fn open_position<'info>(
+        ctx: Context<'_, '_, 'info, 'info, OpenPosition<'info>>,
+        lower: i32,
+        upper: i32,
+        lower_start: i32,
+        upper_start: i32,
+        liquidity: u128,
+        max_0: u64,
+        max_1: u64,
+    ) -> Result<()> {
+        market::open(
+            ctx,
+            lower,
+            upper,
+            lower_start,
+            upper_start,
+            liquidity,
+            max_0,
+            max_1,
+        )
     }
 
-    pub fn increase_liquidity<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>, liquidity: u128, max_0: u64, max_1: u64) -> Result<()> {
+    pub fn increase_liquidity<'info>(
+        ctx: Context<'_, '_, 'info, 'info, Position<'info>>,
+        liquidity: u128,
+        max_0: u64,
+        max_1: u64,
+    ) -> Result<()> {
         market::increase(ctx, liquidity, max_0, max_1)
     }
 
@@ -95,7 +151,11 @@ pub mod antimatter_vault {
         market::collect(ctx)
     }
 
-    pub fn close_position<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>, min_0: u64, min_1: u64) -> Result<()> {
+    pub fn close_position<'info>(
+        ctx: Context<'_, '_, 'info, 'info, Position<'info>>,
+        min_0: u64,
+        min_1: u64,
+    ) -> Result<()> {
         market::close(ctx, min_0, min_1)
     }
 
@@ -111,21 +171,45 @@ fn redeem(a: &mut Withdraw, shares: u64, min_assets: u64) -> Result<()> {
     let assets = ratio(shares, a.vault.assets, a.share_mint.supply)?;
     require!(assets >= min_assets, VaultError::Slippage);
     let token_program = a.token_program.to_account_info();
-    token::burn(CpiContext::new(token_program.clone(), Burn {
-        mint: a.share_mint.to_account_info(),
-        from: a.user_shares.to_account_info(),
-        authority: a.user.to_account_info(),
-    }), shares)?;
+    token::burn(
+        CpiContext::new(
+            token_program.clone(),
+            Burn {
+                mint: a.share_mint.to_account_info(),
+                from: a.user_shares.to_account_info(),
+                authority: a.user.to_account_info(),
+            },
+        ),
+        shares,
+    )?;
     let bump = [a.vault.bump];
     let signer = a.vault.seeds(&bump);
-    token::transfer_checked(CpiContext::new_with_signer(token_program, TransferChecked {
-        from: a.custody.to_account_info(),
-        mint: a.mint.to_account_info(),
-        to: a.user_asset.to_account_info(),
-        authority: a.vault.to_account_info(),
-    }, &[&signer]), assets, a.mint.decimals)?;
-    a.vault.assets = a.vault.assets.checked_sub(assets).ok_or(VaultError::Overflow)?;
-    emit!(VaultActivity { card: a.card.key(), kind: 1, assets, shares, fee: 0 });
+    token::transfer_checked(
+        CpiContext::new_with_signer(
+            token_program,
+            TransferChecked {
+                from: a.custody.to_account_info(),
+                mint: a.mint.to_account_info(),
+                to: a.user_asset.to_account_info(),
+                authority: a.vault.to_account_info(),
+            },
+            &[&signer],
+        ),
+        assets,
+        a.mint.decimals,
+    )?;
+    a.vault.assets = a
+        .vault
+        .assets
+        .checked_sub(assets)
+        .ok_or(VaultError::Overflow)?;
+    emit!(VaultActivity {
+        card: a.card.key(),
+        kind: 1,
+        assets,
+        shares,
+        fee: 0
+    });
     if shares == previous_balance {
         a.card.close(a.user.to_account_info())?;
     }
@@ -133,11 +217,17 @@ fn redeem(a: &mut Withdraw, shares: u64, min_assets: u64) -> Result<()> {
 }
 
 fn deposit_quote(amount: u64, decimals: u8, assets: u64, supply: u64) -> Result<(u64, u64, u64)> {
-    let minimum = 10u64.checked_pow(decimals.into()).ok_or(VaultError::Overflow)?;
+    let minimum = 10u64
+        .checked_pow(decimals.into())
+        .ok_or(VaultError::Overflow)?;
     require!(amount >= minimum, VaultError::MinimumDeposit);
     let fee = amount / 100;
     let net = amount - fee;
-    let shares = if supply == 0 { net } else { ratio(net, supply, assets)? };
+    let shares = if supply == 0 {
+        net
+    } else {
+        ratio(net, supply, assets)?
+    };
     Ok((fee, net, shares))
 }
 
@@ -277,24 +367,42 @@ pub struct CloseCard<'info> {
 
 #[error_code]
 pub enum VaultError {
-    #[msg("Deposit at least one whole token")] MinimumDeposit,
-    #[msg("Deposits are paused")] Paused,
-    #[msg("Vault assets are in the market")] InMarket,
-    #[msg("Amount must be positive")] ZeroAmount,
-    #[msg("Vault has no assets or shares for this operation")] Empty,
-    #[msg("Calculated amount rounds to zero")] Dust,
-    #[msg("Arithmetic overflow")] Overflow,
-    #[msg("Amount received is below the limit")] Slippage,
-    #[msg("Insufficient share balance or card still has shares")] InsufficientShares,
-    #[msg("Asset decimals must be between 2 and 9")] Decimals,
-    #[msg("Insufficient deposit token balance")] InsufficientAssets,
-    #[msg("Wrong Raydium pool, mint or custody")] WrongPool,
-    #[msg("Pool is already bound")] PoolBound,
-    #[msg("Swap exceeds 50% of liquid token A")] SwapLimit,
-    #[msg("Position is already open")] PositionOpen,
-    #[msg("Wrong or missing position")] WrongPosition,
-    #[msg("Invalid tick range or liquidity")] InvalidPosition,
-    #[msg("Swap back all token B first")] PairBalance,
+    #[msg("Deposit at least one whole token")]
+    MinimumDeposit,
+    #[msg("Deposits are paused")]
+    Paused,
+    #[msg("Vault assets are in the market")]
+    InMarket,
+    #[msg("Amount must be positive")]
+    ZeroAmount,
+    #[msg("Vault has no assets or shares for this operation")]
+    Empty,
+    #[msg("Calculated amount rounds to zero")]
+    Dust,
+    #[msg("Arithmetic overflow")]
+    Overflow,
+    #[msg("Amount received is below the limit")]
+    Slippage,
+    #[msg("Insufficient share balance or card still has shares")]
+    InsufficientShares,
+    #[msg("Asset decimals must be between 2 and 9")]
+    Decimals,
+    #[msg("Insufficient deposit token balance")]
+    InsufficientAssets,
+    #[msg("Wrong Raydium pool, mint or custody")]
+    WrongPool,
+    #[msg("Pool is already bound")]
+    PoolBound,
+    #[msg("Swap exceeds 50% of liquid token A")]
+    SwapLimit,
+    #[msg("Position is already open")]
+    PositionOpen,
+    #[msg("Wrong or missing position")]
+    WrongPosition,
+    #[msg("Invalid tick range or liquidity")]
+    InvalidPosition,
+    #[msg("Swap back all token B first")]
+    PairBalance,
 }
 
 #[cfg(test)]
@@ -324,6 +432,11 @@ mod tests {
         assert!(deposit_quote(999_999, 6, 0, 0).is_err());
         assert!(ratio(1, 1, 2).is_err());
         assert_eq!(ratio(u64::MAX, u64::MAX, u64::MAX).unwrap(), u64::MAX);
-        assert_eq!(deposit_quote(10_000_000, 6, 150_000_000, 100_000_000).unwrap().2, 6_600_000);
+        assert_eq!(
+            deposit_quote(10_000_000, 6, 150_000_000, 100_000_000)
+                .unwrap()
+                .2,
+            6_600_000
+        );
     }
 }

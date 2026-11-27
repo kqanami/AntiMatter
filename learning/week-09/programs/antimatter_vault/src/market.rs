@@ -5,7 +5,10 @@ use anchor_spl::{
     token::{self, Approve, Mint, Revoke, Token, TokenAccount},
     token_2022::Token2022,
 };
-use raydium_clmm_cpi::{cpi, states::{PersonalPositionState, PoolState}};
+use raydium_clmm_cpi::{
+    cpi,
+    states::{PersonalPositionState, PoolState},
+};
 
 use crate::{Vault, VaultError};
 
@@ -31,7 +34,10 @@ pub fn bind(ctx: Context<BindPool>) -> Result<()> {
     require!(a.vault.pool == Pubkey::default(), VaultError::PoolBound);
     let pool = a.pool.load()?;
     let pair = [pool.token_mint_0, pool.token_mint_1];
-    require!(pair.contains(&a.mint.key()) && pair.contains(&a.pair_mint.key()), VaultError::WrongPool);
+    require!(
+        pair.contains(&a.mint.key()) && pair.contains(&a.pair_mint.key()),
+        VaultError::WrongPool
+    );
     a.vault.pool = a.pool.key();
     a.vault.pair_mint = a.pair_mint.key();
     Ok(())
@@ -61,7 +67,11 @@ impl<'info> Market<'info> {
         let pool = self.pool.load()?;
         let a = self.custody.to_account_info();
         let b = self.pair_custody.to_account_info();
-        Ok(if pool.token_mint_0 == self.vault.mint { [a, b] } else { [b, a] })
+        Ok(if pool.token_mint_0 == self.vault.mint {
+            [a, b]
+        } else {
+            [b, a]
+        })
     }
 }
 
@@ -84,11 +94,24 @@ pub struct Swap<'info> {
     pub memo: Program<'info, Memo>,
 }
 
-pub fn swap<'info>(ctx: Context<'_, '_, 'info, 'info, Swap<'info>>, amount: u64, min_out: u64, a_to_b: bool) -> Result<()> {
+pub fn swap<'info>(
+    ctx: Context<'_, '_, 'info, 'info, Swap<'info>>,
+    amount: u64,
+    min_out: u64,
+    a_to_b: bool,
+) -> Result<()> {
     let a = ctx.accounts;
     let m = &a.market;
-    let (input, output) = if a_to_b { (&m.custody, &m.pair_custody) } else { (&m.pair_custody, &m.custody) };
-    let amount = if !a_to_b && amount == u64::MAX { input.amount } else { amount };
+    let (input, output) = if a_to_b {
+        (&m.custody, &m.pair_custody)
+    } else {
+        (&m.pair_custody, &m.custody)
+    };
+    let amount = if !a_to_b && amount == u64::MAX {
+        input.amount
+    } else {
+        amount
+    };
     require!(amount > 0 && min_out > 0, VaultError::ZeroAmount);
     if a_to_b {
         require!(amount <= input.amount / 2, VaultError::SwapLimit);
@@ -96,7 +119,11 @@ pub fn swap<'info>(ctx: Context<'_, '_, 'info, 'info, Swap<'info>>, amount: u64,
     {
         let pool = m.pool.load()?;
         let (v0, v1) = (pool.token_vault_0, pool.token_vault_1);
-        let (expected_in, expected_out) = if input.mint == pool.token_mint_0 { (v0, v1) } else { (v1, v0) };
+        let (expected_in, expected_out) = if input.mint == pool.token_mint_0 {
+            (v0, v1)
+        } else {
+            (v1, v0)
+        };
         require_keys_eq!(a.input_vault.key(), expected_in, VaultError::WrongPool);
         require_keys_eq!(a.output_vault.key(), expected_out, VaultError::WrongPool);
         require_keys_eq!(a.input_mint.key(), input.mint, VaultError::WrongPool);
@@ -104,21 +131,32 @@ pub fn swap<'info>(ctx: Context<'_, '_, 'info, 'info, Swap<'info>>, amount: u64,
     }
     let bump = [m.vault.bump];
     let seeds = m.vault.seeds(&bump);
-    cpi::swap_v2(CpiContext::new_with_signer(m.clmm.to_account_info(), cpi::accounts::SwapSingleV2 {
-        payer: m.vault.to_account_info(),
-        amm_config: a.config.to_account_info(),
-        pool_state: m.pool.to_account_info(),
-        input_token_account: input.to_account_info(),
-        output_token_account: output.to_account_info(),
-        input_vault: a.input_vault.to_account_info(),
-        output_vault: a.output_vault.to_account_info(),
-        observation_state: a.observation.to_account_info(),
-        token_program: m.token_program.to_account_info(),
-        token_program_2022: m.token_2022.to_account_info(),
-        memo_program: a.memo.to_account_info(),
-        input_vault_mint: a.input_mint.to_account_info(),
-        output_vault_mint: a.output_mint.to_account_info(),
-    }, &[&seeds]).with_remaining_accounts(ctx.remaining_accounts.to_vec()), amount, min_out, 0, true)?;
+    cpi::swap_v2(
+        CpiContext::new_with_signer(
+            m.clmm.to_account_info(),
+            cpi::accounts::SwapSingleV2 {
+                payer: m.vault.to_account_info(),
+                amm_config: a.config.to_account_info(),
+                pool_state: m.pool.to_account_info(),
+                input_token_account: input.to_account_info(),
+                output_token_account: output.to_account_info(),
+                input_vault: a.input_vault.to_account_info(),
+                output_vault: a.output_vault.to_account_info(),
+                observation_state: a.observation.to_account_info(),
+                token_program: m.token_program.to_account_info(),
+                token_program_2022: m.token_2022.to_account_info(),
+                memo_program: a.memo.to_account_info(),
+                input_vault_mint: a.input_mint.to_account_info(),
+                output_vault_mint: a.output_mint.to_account_info(),
+            },
+            &[&seeds],
+        )
+        .with_remaining_accounts(ctx.remaining_accounts.to_vec()),
+        amount,
+        min_out,
+        0,
+        true,
+    )?;
     a.market.vault.in_market = true;
     Ok(())
 }
@@ -158,49 +196,90 @@ pub struct OpenPosition<'info> {
     pub associated_token_program: Program<'info, AssociatedToken>,
 }
 
-pub fn open<'info>(ctx: Context<'_, '_, 'info, 'info, OpenPosition<'info>>, lower: i32, upper: i32, lower_start: i32, upper_start: i32, liquidity: u128, max_0: u64, max_1: u64) -> Result<()> {
+pub fn open<'info>(
+    ctx: Context<'_, '_, 'info, 'info, OpenPosition<'info>>,
+    lower: i32,
+    upper: i32,
+    lower_start: i32,
+    upper_start: i32,
+    liquidity: u128,
+    max_0: u64,
+    max_1: u64,
+) -> Result<()> {
     let a = ctx.accounts;
     let m = &a.market;
     let r = &a.range;
     require!(lower < upper && liquidity > 0, VaultError::InvalidPosition);
-    require!(m.vault.position_mint == Pubkey::default(), VaultError::PositionOpen);
+    require!(
+        m.vault.position_mint == Pubkey::default(),
+        VaultError::PositionOpen
+    );
     let [account_0, account_1] = m.ordered_custody()?;
     let bump = [m.vault.bump];
     let seeds = m.vault.seeds(&bump);
     let signer: &[&[&[u8]]] = &[&seeds];
     for (account, max) in [(&account_0, max_0), (&account_1, max_1)] {
-        token::approve(CpiContext::new_with_signer(m.token_program.to_account_info(), Approve {
-            to: account.clone(), delegate: m.admin.to_account_info(), authority: m.vault.to_account_info(),
-        }, signer), max)?;
+        token::approve(
+            CpiContext::new_with_signer(
+                m.token_program.to_account_info(),
+                Approve {
+                    to: account.clone(),
+                    delegate: m.admin.to_account_info(),
+                    authority: m.vault.to_account_info(),
+                },
+                signer,
+            ),
+            max,
+        )?;
     }
 
-    cpi::open_position_with_token22_nft(CpiContext::new(m.clmm.to_account_info(), cpi::accounts::OpenPositionWithToken22Nft {
-        payer: m.admin.to_account_info(),
-        position_nft_owner: m.vault.to_account_info(),
-        position_nft_mint: a.nft_mint.to_account_info(),
-        position_nft_account: a.nft_account.to_account_info(),
-        pool_state: m.pool.to_account_info(),
-        protocol_position: a.personal.to_account_info(),
-        tick_array_lower: r.lower_array.to_account_info(),
-        tick_array_upper: r.upper_array.to_account_info(),
-        personal_position: a.personal.to_account_info(),
-        token_account_0: account_0.clone(),
-        token_account_1: account_1.clone(),
-        token_vault_0: r.vault_0.to_account_info(),
-        token_vault_1: r.vault_1.to_account_info(),
-        rent: a.rent.to_account_info(),
-        system_program: a.system_program.to_account_info(),
-        token_program: m.token_program.to_account_info(),
-        associated_token_program: a.associated_token_program.to_account_info(),
-        token_program_2022: m.token_2022.to_account_info(),
-        vault_0_mint: r.mint_0.to_account_info(),
-        vault_1_mint: r.mint_1.to_account_info(),
-    }).with_remaining_accounts(ctx.remaining_accounts.to_vec()), lower, upper, lower_start, upper_start, liquidity, max_0, max_1, false, None)?;
+    cpi::open_position_with_token22_nft(
+        CpiContext::new(
+            m.clmm.to_account_info(),
+            cpi::accounts::OpenPositionWithToken22Nft {
+                payer: m.admin.to_account_info(),
+                position_nft_owner: m.vault.to_account_info(),
+                position_nft_mint: a.nft_mint.to_account_info(),
+                position_nft_account: a.nft_account.to_account_info(),
+                pool_state: m.pool.to_account_info(),
+                protocol_position: a.personal.to_account_info(),
+                tick_array_lower: r.lower_array.to_account_info(),
+                tick_array_upper: r.upper_array.to_account_info(),
+                personal_position: a.personal.to_account_info(),
+                token_account_0: account_0.clone(),
+                token_account_1: account_1.clone(),
+                token_vault_0: r.vault_0.to_account_info(),
+                token_vault_1: r.vault_1.to_account_info(),
+                rent: a.rent.to_account_info(),
+                system_program: a.system_program.to_account_info(),
+                token_program: m.token_program.to_account_info(),
+                associated_token_program: a.associated_token_program.to_account_info(),
+                token_program_2022: m.token_2022.to_account_info(),
+                vault_0_mint: r.mint_0.to_account_info(),
+                vault_1_mint: r.mint_1.to_account_info(),
+            },
+        )
+        .with_remaining_accounts(ctx.remaining_accounts.to_vec()),
+        lower,
+        upper,
+        lower_start,
+        upper_start,
+        liquidity,
+        max_0,
+        max_1,
+        false,
+        None,
+    )?;
 
     for account in [account_0, account_1] {
-        token::revoke(CpiContext::new_with_signer(m.token_program.to_account_info(), Revoke {
-            source: account, authority: m.vault.to_account_info(),
-        }, signer))?;
+        token::revoke(CpiContext::new_with_signer(
+            m.token_program.to_account_info(),
+            Revoke {
+                source: account,
+                authority: m.vault.to_account_info(),
+            },
+            signer,
+        ))?;
     }
     a.market.vault.position_mint = a.nft_mint.key();
     a.market.vault.in_market = true;
@@ -223,7 +302,12 @@ pub struct Position<'info> {
     pub system_program: Program<'info, System>,
 }
 
-pub fn increase<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>, liquidity: u128, max_0: u64, max_1: u64) -> Result<()> {
+pub fn increase<'info>(
+    ctx: Context<'_, '_, 'info, 'info, Position<'info>>,
+    liquidity: u128,
+    max_0: u64,
+    max_1: u64,
+) -> Result<()> {
     require!(liquidity > 0, VaultError::InvalidPosition);
     let a = ctx.accounts;
     let m = &a.market;
@@ -231,49 +315,76 @@ pub fn increase<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>, liqu
     let [account_0, account_1] = m.ordered_custody()?;
     let bump = [m.vault.bump];
     let seeds = m.vault.seeds(&bump);
-    cpi::increase_liquidity_v2(CpiContext::new_with_signer(m.clmm.to_account_info(), cpi::accounts::IncreaseLiquidityV2 {
-        nft_owner: m.vault.to_account_info(),
-        nft_account: a.nft_account.to_account_info(),
-        pool_state: m.pool.to_account_info(),
-        protocol_position: a.personal.to_account_info(),
-        personal_position: a.personal.to_account_info(),
-        tick_array_lower: r.lower_array.to_account_info(),
-        tick_array_upper: r.upper_array.to_account_info(),
-        token_account_0: account_0,
-        token_account_1: account_1,
-        token_vault_0: r.vault_0.to_account_info(),
-        token_vault_1: r.vault_1.to_account_info(),
-        token_program: m.token_program.to_account_info(),
-        token_program_2022: m.token_2022.to_account_info(),
-        vault_0_mint: r.mint_0.to_account_info(),
-        vault_1_mint: r.mint_1.to_account_info(),
-    }, &[&seeds]).with_remaining_accounts(ctx.remaining_accounts.to_vec()), liquidity, max_0, max_1, None)
+    cpi::increase_liquidity_v2(
+        CpiContext::new_with_signer(
+            m.clmm.to_account_info(),
+            cpi::accounts::IncreaseLiquidityV2 {
+                nft_owner: m.vault.to_account_info(),
+                nft_account: a.nft_account.to_account_info(),
+                pool_state: m.pool.to_account_info(),
+                protocol_position: a.personal.to_account_info(),
+                personal_position: a.personal.to_account_info(),
+                tick_array_lower: r.lower_array.to_account_info(),
+                tick_array_upper: r.upper_array.to_account_info(),
+                token_account_0: account_0,
+                token_account_1: account_1,
+                token_vault_0: r.vault_0.to_account_info(),
+                token_vault_1: r.vault_1.to_account_info(),
+                token_program: m.token_program.to_account_info(),
+                token_program_2022: m.token_2022.to_account_info(),
+                vault_0_mint: r.mint_0.to_account_info(),
+                vault_1_mint: r.mint_1.to_account_info(),
+            },
+            &[&seeds],
+        )
+        .with_remaining_accounts(ctx.remaining_accounts.to_vec()),
+        liquidity,
+        max_0,
+        max_1,
+        None,
+    )
 }
 
-fn decrease<'info>(a: &Position<'info>, extra: &[AccountInfo<'info>], liquidity: u128, min_0: u64, min_1: u64) -> Result<()> {
+fn decrease<'info>(
+    a: &Position<'info>,
+    extra: &[AccountInfo<'info>],
+    liquidity: u128,
+    min_0: u64,
+    min_1: u64,
+) -> Result<()> {
     let m = &a.market;
     let r = &a.range;
     let [account_0, account_1] = m.ordered_custody()?;
     let bump = [m.vault.bump];
     let seeds = m.vault.seeds(&bump);
-    cpi::decrease_liquidity_v2(CpiContext::new_with_signer(m.clmm.to_account_info(), cpi::accounts::DecreaseLiquidityV2 {
-        nft_owner: m.vault.to_account_info(),
-        nft_account: a.nft_account.to_account_info(),
-        personal_position: a.personal.to_account_info(),
-        pool_state: m.pool.to_account_info(),
-        protocol_position: a.personal.to_account_info(),
-        token_vault_0: r.vault_0.to_account_info(),
-        token_vault_1: r.vault_1.to_account_info(),
-        tick_array_lower: r.lower_array.to_account_info(),
-        tick_array_upper: r.upper_array.to_account_info(),
-        recipient_token_account_0: account_0,
-        recipient_token_account_1: account_1,
-        token_program: m.token_program.to_account_info(),
-        token_program_2022: m.token_2022.to_account_info(),
-        memo_program: a.memo.to_account_info(),
-        vault_0_mint: r.mint_0.to_account_info(),
-        vault_1_mint: r.mint_1.to_account_info(),
-    }, &[&seeds]).with_remaining_accounts(extra.to_vec()), liquidity, min_0, min_1)
+    cpi::decrease_liquidity_v2(
+        CpiContext::new_with_signer(
+            m.clmm.to_account_info(),
+            cpi::accounts::DecreaseLiquidityV2 {
+                nft_owner: m.vault.to_account_info(),
+                nft_account: a.nft_account.to_account_info(),
+                personal_position: a.personal.to_account_info(),
+                pool_state: m.pool.to_account_info(),
+                protocol_position: a.personal.to_account_info(),
+                token_vault_0: r.vault_0.to_account_info(),
+                token_vault_1: r.vault_1.to_account_info(),
+                tick_array_lower: r.lower_array.to_account_info(),
+                tick_array_upper: r.upper_array.to_account_info(),
+                recipient_token_account_0: account_0,
+                recipient_token_account_1: account_1,
+                token_program: m.token_program.to_account_info(),
+                token_program_2022: m.token_2022.to_account_info(),
+                memo_program: a.memo.to_account_info(),
+                vault_0_mint: r.mint_0.to_account_info(),
+                vault_1_mint: r.mint_1.to_account_info(),
+            },
+            &[&seeds],
+        )
+        .with_remaining_accounts(extra.to_vec()),
+        liquidity,
+        min_0,
+        min_1,
+    )
 }
 
 pub fn collect<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>) -> Result<()> {
@@ -283,17 +394,41 @@ pub fn collect<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>) -> Re
     decrease(a, ctx.remaining_accounts, 0, 0, 0)?;
     a.market.custody.reload()?;
     a.market.pair_custody.reload()?;
-    let collected_a = a.market.custody.amount.checked_sub(before_a).ok_or(VaultError::Overflow)?;
-    let collected_b = a.market.pair_custody.amount.checked_sub(before_b).ok_or(VaultError::Overflow)?;
+    let collected_a = a
+        .market
+        .custody
+        .amount
+        .checked_sub(before_a)
+        .ok_or(VaultError::Overflow)?;
+    let collected_b = a
+        .market
+        .pair_custody
+        .amount
+        .checked_sub(before_b)
+        .ok_or(VaultError::Overflow)?;
     let a_is_0 = a.market.pool.load()?.token_mint_0 == a.market.vault.mint;
-    let (fee_0, fee_1) = if a_is_0 { (collected_a, collected_b) } else { (collected_b, collected_a) };
+    let (fee_0, fee_1) = if a_is_0 {
+        (collected_a, collected_b)
+    } else {
+        (collected_b, collected_a)
+    };
     let vault = &mut a.market.vault;
-    vault.fees_0 = vault.fees_0.checked_add(fee_0.into()).ok_or(VaultError::Overflow)?;
-    vault.fees_1 = vault.fees_1.checked_add(fee_1.into()).ok_or(VaultError::Overflow)?;
+    vault.fees_0 = vault
+        .fees_0
+        .checked_add(fee_0.into())
+        .ok_or(VaultError::Overflow)?;
+    vault.fees_1 = vault
+        .fees_1
+        .checked_add(fee_1.into())
+        .ok_or(VaultError::Overflow)?;
     Ok(())
 }
 
-pub fn close<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>, min_0: u64, min_1: u64) -> Result<()> {
+pub fn close<'info>(
+    ctx: Context<'_, '_, 'info, 'info, Position<'info>>,
+    min_0: u64,
+    min_1: u64,
+) -> Result<()> {
     let a = ctx.accounts;
     let m = &a.market;
     let liquidity = a.personal.liquidity;
@@ -303,28 +438,58 @@ pub fn close<'info>(ctx: Context<'_, '_, 'info, 'info, Position<'info>>, min_0: 
     decrease(a, ctx.remaining_accounts, 0, 0, 0)?;
     a.market.custody.reload()?;
     a.market.pair_custody.reload()?;
-    let fee_a = a.market.custody.amount.checked_sub(before_a).ok_or(VaultError::Overflow)?;
-    let fee_b = a.market.pair_custody.amount.checked_sub(before_b).ok_or(VaultError::Overflow)?;
+    let fee_a = a
+        .market
+        .custody
+        .amount
+        .checked_sub(before_a)
+        .ok_or(VaultError::Overflow)?;
+    let fee_b = a
+        .market
+        .pair_custody
+        .amount
+        .checked_sub(before_b)
+        .ok_or(VaultError::Overflow)?;
     let a_is_0 = a.market.pool.load()?.token_mint_0 == a.market.vault.mint;
-    let (fee_0, fee_1) = if a_is_0 { (fee_a, fee_b) } else { (fee_b, fee_a) };
+    let (fee_0, fee_1) = if a_is_0 {
+        (fee_a, fee_b)
+    } else {
+        (fee_b, fee_a)
+    };
     decrease(a, ctx.remaining_accounts, liquidity, min_0, min_1)?;
     let m = &mut a.market;
     let before_rent = m.vault.to_account_info().lamports();
     let bump = [m.vault.bump];
     let seeds = m.vault.seeds(&bump);
-    cpi::close_position(CpiContext::new_with_signer(m.clmm.to_account_info(), cpi::accounts::ClosePosition {
-        nft_owner: m.vault.to_account_info(),
-        position_nft_mint: a.nft_mint.to_account_info(),
-        position_nft_account: a.nft_account.to_account_info(),
-        personal_position: a.personal.to_account_info(),
-        system_program: a.system_program.to_account_info(),
-        token_program: m.token_2022.to_account_info(),
-    }, &[&seeds]))?;
-    let returned = m.vault.to_account_info().lamports().saturating_sub(before_rent);
+    cpi::close_position(CpiContext::new_with_signer(
+        m.clmm.to_account_info(),
+        cpi::accounts::ClosePosition {
+            nft_owner: m.vault.to_account_info(),
+            position_nft_mint: a.nft_mint.to_account_info(),
+            position_nft_account: a.nft_account.to_account_info(),
+            personal_position: a.personal.to_account_info(),
+            system_program: a.system_program.to_account_info(),
+            token_program: m.token_2022.to_account_info(),
+        },
+        &[&seeds],
+    ))?;
+    let returned = m
+        .vault
+        .to_account_info()
+        .lamports()
+        .saturating_sub(before_rent);
     m.vault.sub_lamports(returned)?;
     m.admin.add_lamports(returned)?;
-    m.vault.fees_0 = m.vault.fees_0.checked_add(fee_0.into()).ok_or(VaultError::Overflow)?;
-    m.vault.fees_1 = m.vault.fees_1.checked_add(fee_1.into()).ok_or(VaultError::Overflow)?;
+    m.vault.fees_0 = m
+        .vault
+        .fees_0
+        .checked_add(fee_0.into())
+        .ok_or(VaultError::Overflow)?;
+    m.vault.fees_1 = m
+        .vault
+        .fees_1
+        .checked_add(fee_1.into())
+        .ok_or(VaultError::Overflow)?;
     m.vault.position_mint = Pubkey::default();
     Ok(())
 }
@@ -342,7 +507,10 @@ pub struct SyncVault<'info> {
 
 pub fn sync(ctx: Context<SyncVault>) -> Result<()> {
     let a = ctx.accounts;
-    require!(a.vault.position_mint == Pubkey::default(), VaultError::PositionOpen);
+    require!(
+        a.vault.position_mint == Pubkey::default(),
+        VaultError::PositionOpen
+    );
     require!(a.pair_custody.amount == 0, VaultError::PairBalance);
     a.vault.assets = a.custody.amount;
     a.vault.in_market = false;
