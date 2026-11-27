@@ -103,3 +103,34 @@ pnpm learning:client profile:show
 Если `anchor deploy` не хватило SOL, пополните кошелёк и повторите. Перед созданием профиля учтите, что его имя и описание публичны в блокчейне. В программе имя ограничено 32 байтами UTF-8, описание — 160 байтами; `has_one`, signer и PDA seeds защищают изменение чужого профиля. Счётчик увеличивается через `checked_add`.
 
 Документация: [развёртывание Solana Program](https://solana.com/docs/programs/deploying), [PDA](https://solana.com/docs/core/pda), [Anchor PDA constraints](https://www.anchor-lang.com/docs/basics/pda).
+
+
+## Vault, недели 9–14
+
+Единый модуль ANTIMATTER Vault состоит из шести папок. У каждой есть README с условиями, кодом и командами проверки.
+
+| Неделя | Результат |
+| --- | --- |
+| [9](week-09/) | Депозит, доли SPL, комиссия 1%, минимальная сумма, административная пауза |
+| [10](week-10/) | Вывод через CPI, `withdraw_all`, автоматическое закрытие пустой карточки |
+| [11](week-11/) | Выпуск двух тестовых токенов и создание собственного Raydium CLMM-пула |
+| [12](week-12/) | Обмен через Raydium, ограничение 50%, возврат из рынка одной транзакцией |
+| [13](week-13/) | Открытие, пополнение, комиссии и закрытие позиции, NFT у Vault |
+| [14](week-14/) | Веб-интерфейс с Phantom, историей, обновлениями аккаунтов и панелью админа |
+
+Anchor-проект находится в `week-09`. Для локальной SBF-сборки на Linux или WSL нужны Agave CLI 2.2.20 с platform-tools v1.57 и Anchor 0.31.1. Артефакт `antimatter-vault-sbf` можно скачать из [GitHub Actions](https://github.com/kqanami/AntiMatter/actions/workflows/vault-build.yml).
+
+```bash
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm desktop
+```
+
+В браузере откройте `http://127.0.0.1:5174/vault.html`. Проверка полного сценария выполняет настоящие инструкции SPL и Raydium в LiteSVM на Linux. Программа и конфигурация Raydium читаются из Devnet, а транзакции прогоняются локально:
+
+```bash
+pnpm exec tsx learning/week-10/verify-local.ts learning/week-09/target/deploy/antimatter_vault.so
+```
+
+Для собственного развёртывания выберите Devnet, сохраните ключи в `.devnet/` и укажите публичный Program ID в `week-09/Anchor.toml`, `declare_id!` и `week-09/client.ts` до сборки. Затем выполните `solana program deploy <SBF> --program-id <PROGRAM_KEYPAIR> --keypair <VAULT_WALLET> --url devnet`. После развёртывания запустите `pnpm vault:pool`, добавьте в пул стартовую ликвидность и настройте демо по неделе 14.

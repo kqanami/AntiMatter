@@ -43,9 +43,9 @@ pub struct Market<'info> {
     pub admin: Signer<'info>,
     #[account(mut, has_one = admin, has_one = pool)]
     pub vault: Box<Account<'info, Vault>>,
-    #[account(mut, constraint = custody.owner == vault.key() && custody.mint == vault.mint @ VaultError::WrongPool)]
+    #[account(mut, associated_token::mint = vault.mint, associated_token::authority = vault)]
     pub custody: Box<Account<'info, TokenAccount>>,
-    #[account(mut, constraint = pair_custody.owner == vault.key() && pair_custody.mint == vault.pair_mint @ VaultError::WrongPool)]
+    #[account(mut, associated_token::mint = vault.pair_mint, associated_token::authority = vault)]
     pub pair_custody: Box<Account<'info, TokenAccount>>,
     #[account(mut)]
     pub pool: AccountLoader<'info, PoolState>,

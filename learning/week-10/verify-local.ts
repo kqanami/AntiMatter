@@ -155,7 +155,7 @@ execute('Reject withdrawal during market exposure', users[0],
 
 const positionMint = Keypair.generate();
 execute('Open Vault-owned CLMM position', admin, [
-  openPositionIx(vault, await getVault(vault), poolData(), positionMint.publicKey, lower, upper, 500_000_000n, 35n * scale, 35n * scale),
+  openPositionIx(vault, await getVault(vault), poolData(), positionMint.publicKey, lower, upper, 500_000_000n, 40n * scale, 40n * scale),
 ], [positionMint]);
 const positionAddress = getPdaPersonalPositionAddress(CLMM_PROGRAM, positionMint.publicKey).publicKey;
 const position = () => PositionInfoLayout.decode(fakeAccountInfo(positionAddress)!.data);

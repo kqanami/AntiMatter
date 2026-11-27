@@ -52,6 +52,7 @@ function App() {
   const [input, setInput] = useState('');
   const [all, setAll] = useState(false);
   const pairMint = data?.pairMint.toBase58();
+  const assetMint = data?.mint.toBase58();
 
   useEffect(() => {
     const wallet = phantom();
@@ -114,7 +115,10 @@ function App() {
         const shares = shareMintAddress(target);
         const watched = [target, shares];
         if (pairMint && pairMint !== DEFAULT_KEY.toBase58()) watched.push(ata(new PublicKey(pairMint), target));
-        if (user) watched.push(cardAddress(target, user), ata(shares, user), user);
+        if (user) {
+          watched.push(cardAddress(target, user), ata(shares, user), user);
+          if (assetMint) watched.push(ata(new PublicKey(assetMint), user));
+        }
         for (const key of watched) ids.push(connection.onAccountChange(key, () => schedule(target), 'confirmed'));
         await refresh(target);
       } catch (cause) {
@@ -126,7 +130,7 @@ function App() {
       clearTimeout(timer);
       for (const id of ids) void connection.removeAccountChangeListener(id).catch(() => undefined);
     };
-  }, [vault, user, revision, pairMint]);
+  }, [vault, user, revision, pairMint, assetMint]);
 
   const admin = data && user && data.admin.equals(user);
   const linkedPool = data && !data.pool.equals(DEFAULT_KEY);

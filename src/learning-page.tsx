@@ -56,7 +56,7 @@ function App(){
   useEffect(()=>{void inspect(report.signature);void learningProgramStatus().then(setProgram).catch(error=>setProgramError(error instanceof Error?error.message:String(error)));void learningTokenStatus().then(setToken).catch(error=>setTokenError(error instanceof Error?error.message:String(error)));},[]);
   const keys=transaction?.transaction.message.accountKeys||[];
   return <main className="learning-shell">
-    <header><a href="/desktop.html" aria-label="Вернуться к прототипу">← ПРОТОТИП</a><strong>ANTIMATTER<span>.</span></strong><span>SOLANA / DEVNET</span></header>
+    <header><a href="/desktop.html" aria-label="Вернуться к прототипу">← ПРОТОТИП</a><strong>ANTIMATTER<span>.</span></strong><a href="/vault.html">VAULT / 9–14 ↗</a></header>
     <section className="learning-hero"><p>УЧЕБНЫЙ МОДУЛЬ · НЕДЕЛИ 1–8</p><h1>От первой транзакции<br/>до работающего MVP.</h1><span>Все операции здесь относятся к Solana Devnet. Тестовые SOL и AMT не имеют денежной стоимости.</span></section>
     <div className="learning-grid">
       <section className="learning-block"><div className="learning-number">01 / ПЕРВАЯ ТРАНЗАКЦИЯ</div><h2>0,001 SOL переведены в Devnet</h2><p>Созданы два отдельных тестовых кошелька. Отправитель получил тестовые SOL и подписал перевод. Получатель получил ровно 1 000 000 lamports.</p><dl><div><dt>Подпись</dt><dd><a href={explorer(report.signature)} target="_blank" rel="noreferrer">{report.signature.slice(0,22)}… ↗</a></dd></div><div><dt>Слот</dt><dd>{report.slot}</dd></div><div><dt>Комиссия</dt><dd>{report.feeLamports} lamports</dd></div></dl></section>
