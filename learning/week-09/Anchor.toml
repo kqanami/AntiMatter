@@ -1,0 +1,9 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[programs.devnet]
+antimatter_vault = "BgzUDc8xCwHtHGjFh7WApEmN3MGB8ECAiWSjqWauMxKy"
+
+[provider]
+cluster = "devnet"
+wallet = "../../.devnet/vault-wallet.json"

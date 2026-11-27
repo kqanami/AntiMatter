@@ -1,0 +1,46 @@
+name: Build and verify ANTIMATTER Vault
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/vault-build.yml
+      - learning/week-*/**
+      - package.json
+      - pnpm-lock.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  vault:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: solana-foundation/github-actions/setup-all@v0.2.15
+        with:
+          solana_version: 2.2.20
+          anchor_version: 0.31.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install pnpm
+        run: npm install --global pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - name: Test, compile SBF, and generate IDL
+        working-directory: learning/week-09
+        run: |
+          cargo test --locked
+          cargo build-sbf --tools-version v1.51 -- --locked
+          mkdir -p target/idl
+          anchor idl build -o target/idl/antimatter_vault.json
+          node -e 'const fs = require("node:fs"); const idl = require("./target/idl/antimatter_vault.json"); const source = fs.readFileSync("programs/antimatter_vault/src/lib.rs", "utf8"); if (!source.includes(`declare_id!("${idl.address}")`)) throw new Error("Program ID mismatch");'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: antimatter-vault-sbf
+          path: |
+            learning/week-09/target/deploy/antimatter_vault.so
+            learning/week-09/target/idl/antimatter_vault.json
+          if-no-files-found: error
