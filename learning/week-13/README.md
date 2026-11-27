@@ -15,3 +15,5 @@ pnpm vault:market exit <VAULT> 1
 - [Адреса позиции, NFT и tick arrays](position.ts)
 - [CLI администратора](market-cli.ts)
 - [Условие курса и пример](https://github.com/0xnurda/vault-dev/commit/26ac3a6)
+
+В Devnet подтверждены открытие и пополнение позиции, сбор 2 377 базовых единиц комиссии token_0, закрытие позиции и возврат активов. Подписи всех действий и порядок mint можно сверить в [отчёте Devnet](../../verification/vault-devnet.json).

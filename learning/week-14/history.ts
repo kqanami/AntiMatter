@@ -26,12 +26,26 @@ export function activityFromLogs(logs: string[], card: PublicKey) {
 export async function history(connection: Connection, vault: PublicKey, user: PublicKey): Promise<Activity[]> {
   const card = cardAddress(vault, user);
   const signatures = (await connection.getSignaturesForAddress(card, {limit: 15}, 'confirmed')).filter(row => !row.err);
-  if (!signatures.length) return [];
-  const txs = await connection.getTransactions(signatures.map(row => row.signature), {maxSupportedTransactionVersion: 0, commitment: 'confirmed'});
-  return txs.flatMap((tx, i) => {
-    if (!tx?.meta || tx.meta.err) return [];
-    return activityFromLogs(tx.meta.logMessages ?? [], card).map(row => ({
-      ...row, signature: signatures[i].signature, time: signatures[i].blockTime ?? null,
-    }));
-  });
+  const activity: Activity[] = [];
+  for (let offset = 0; offset < signatures.length; offset += 4) {
+    const batch = signatures.slice(offset, offset + 4);
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const txs = await connection.getTransactions(batch.map(row => row.signature),
+          {maxSupportedTransactionVersion: 0, commitment: 'confirmed'});
+        txs.forEach((tx, i) => {
+          if (!tx?.meta || tx.meta.err) return;
+          for (const row of activityFromLogs(tx.meta.logMessages ?? [], card)) {
+            activity.push({...row, signature: batch[i].signature, time: batch[i].blockTime ?? null});
+          }
+        });
+        break;
+      } catch (cause) {
+        const rateLimited = (cause as {code?: number})?.code === 429 || /429|rate limit/i.test(String(cause));
+        if (!rateLimited || attempt === 3) throw cause;
+        await new Promise(resolve => setTimeout(resolve, 1000 * 2 ** attempt));
+      }
+    }
+  }
+  return activity;
 }

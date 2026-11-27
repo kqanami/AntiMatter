@@ -14,3 +14,5 @@ pnpm vault:market exit <VAULT> 1
 
 - [Котировка и сборка инструкции](swap.ts)
 - [Условие курса и пример](https://github.com/0xnurda/vault-dev/commit/26ac3a6)
+
+В Devnet подтверждены [обмен 120 TOKEN_A на TOKEN_B](https://explorer.solana.com/tx/2Pexxc5uNjNTdktNs68b5im9QkFgAT4W61Y9MA7CaVTau7UqNX6csM6QXCACRcyvFj5FP8asQG39MnuuTJkG3XVW?cluster=devnet) и [обратный обмен с синхронизацией](https://explorer.solana.com/tx/d4Hme6uy7kBk1HktYv68Agid9HHXBwKX9ThnnH5XzbVqFXYdCRPjULFuAnnSeUNRHRMKimoW2xZrGv4Do8hSV4f?cluster=devnet). После второй транзакции Vault вернулся в обычный режим.

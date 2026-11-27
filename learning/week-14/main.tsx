@@ -9,6 +9,7 @@ import {
 } from '../week-09/client';
 import {formatUnits, parseUnits, quoteDeposit, quoteWithdraw} from '../week-10/amounts';
 import {history, type Activity} from './history';
+import demo from './vault-config.json';
 import './style.css';
 
 type Wallet = {
@@ -34,7 +35,7 @@ function Metric({label, children}: {label: string; children: ReactNode}) {
 }
 
 function App() {
-  const initialVault = new URLSearchParams(location.search).get('vault') ?? import.meta.env.VITE_VAULT_ADDRESS ?? '';
+  const initialVault = new URLSearchParams(location.search).get('vault') ?? import.meta.env.VITE_VAULT_ADDRESS ?? demo.vault;
   const [address, setAddress] = useState(initialVault);
   const [vault, setVault] = useState<PublicKey | null>(() => {
     try { return initialVault ? new PublicKey(initialVault) : null; } catch { return null; }

@@ -1,0 +1,150 @@
+{
+  "cluster": "devnet",
+  "program": "BgzUDc8xCwHtHGjFh7WApEmN3MGB8ECAiWSjqWauMxKy",
+  "vault": "A3ryVyLWbjSpcEtCajscu8q74HeSSg3z5EiM2oUZmXs5",
+  "pool": "F8uhLqaX37ufap4or3JsWLzdwjmmMStkgtdaRwsqk9tG",
+  "tokenA": "CYiTowQS7fps8fmmiez81Xod1vVNtoS8mgSuQKD5qGQy",
+  "tokenB": "GJhv8d2aL9vAUD32b56rqsSrhGcT6JBfXQEAUW7Uyk2T",
+  "feeToken0": "2377",
+  "feeToken1": "0",
+  "vaultAssets": "573412176",
+  "depositors": [
+    "4AGmuBstzD8XenN4KTyiSFKsMV8vvu8oFXu4nqLQ7LkC",
+    "Cok4DH3kiQe8GTUdkcd3yodU86qu4Fq6Lwvgk3WkduKN",
+    "96w8sZDZxY6HsTYu163DkrmY2ZCQrbnnRqf6ZsxhXyqr"
+  ],
+  "transactions": {
+    "deploy": {
+      "explorer": "https://explorer.solana.com/tx/2oR87PBKP2qA3UFgCAT3nxbibih9B1e8b3kT2FFByXHJVUpTrwjz4nteSgShPRQ8EubBBzhukmxwry6Vzd4PM8F2?cluster=devnet",
+      "slot": 526963119,
+      "confirmationStatus": "finalized"
+    },
+    "initialize-vault": {
+      "explorer": "https://explorer.solana.com/tx/3B8ZuaLEMoXe3jhyjhT3EDEoKtFrspwWXwwWtaszJnXGnvJ1NnKRR3J3kSa4LS8S2UpDznpYX9pwdTAZRBqF96jt?cluster=devnet",
+      "slot": 526963191,
+      "confirmationStatus": "finalized"
+    },
+    "create-token-pair": {
+      "explorer": "https://explorer.solana.com/tx/61mgUhCK5e1iMy8WXFPcVMHtVBLop1uwVevnQBkq3Pm2ykbqHHjVSfL6YhWp7ozV3n88eTefwywttKqHXLXM8NAs?cluster=devnet",
+      "slot": 526961639,
+      "confirmationStatus": "finalized"
+    },
+    "create-clmm-pool": {
+      "explorer": "https://explorer.solana.com/tx/6DeudC6YBLhXB5kWnSuejecuDpwBCo48snfER6pQbdZgzAzTtaNAqiQRjJsGubKKt5ATsdHiE56p7XTtS4Figf8?cluster=devnet",
+      "slot": 526961643,
+      "confirmationStatus": "finalized"
+    },
+    "seed-clmm-pool": {
+      "explorer": "https://explorer.solana.com/tx/34cPKv1ybhtEtoNjpMyXGiWq52yAd4pztqhFvk5YNTrjCVyDB4Zuwwm7nrKG5Fxk2FJZxU93dytSWsjZbLzweeZ6?cluster=devnet",
+      "slot": 526961656,
+      "confirmationStatus": "finalized"
+    },
+    "fund-1": {
+      "explorer": "https://explorer.solana.com/tx/5m4whFQiaxJfyhz791G3BsPSGJHfXgUPR1Yzsr5xpk2Qytcg22mMzKFWRDUMVF8b95uC2gqrz8rPU9opgGSBfoYM?cluster=devnet",
+      "slot": 526963203,
+      "confirmationStatus": "finalized"
+    },
+    "card-1": {
+      "explorer": "https://explorer.solana.com/tx/5V2Zg5VSZnEoFjHwLZaxwrLfgESq3WHBt151o3YUs3USfxHoDRPWduX53SXsL2MGbUqpDHbbbkDRZApezUTidQa?cluster=devnet",
+      "slot": 526963207,
+      "confirmationStatus": "finalized"
+    },
+    "deposit-1": {
+      "explorer": "https://explorer.solana.com/tx/2EMFEcEzDXyNK27ZXoGVrTejyoCRCcp6mgjwez8y3CEc8Rz7KwKqdJVt41xLtfqBy23epcf2xxSiuPkAW4Dj6Biu?cluster=devnet",
+      "slot": 526963211,
+      "confirmationStatus": "finalized"
+    },
+    "fund-2": {
+      "explorer": "https://explorer.solana.com/tx/3ePuCNcHz5WmnjBkozmt4pPqPpA9AKHHpNtBQcVr3HrzJ8bPB3Vz6Ww4HTXqtgQ9YQRR3ULcEigeJGnMRAW2Qkur?cluster=devnet",
+      "slot": 526963215,
+      "confirmationStatus": "finalized"
+    },
+    "card-2": {
+      "explorer": "https://explorer.solana.com/tx/4eJ22zVq5Lj9JUmHkZ126Uxmph7pyHhHQ17CTQCCM2iBjCgMpXCVb1QpjGgSYELJnLFjnL4PkjU4pAksWvH9TusM?cluster=devnet",
+      "slot": 526963218,
+      "confirmationStatus": "finalized"
+    },
+    "deposit-2": {
+      "explorer": "https://explorer.solana.com/tx/QM7e4HXdV7KFNuPXcZjxzRZmY9LJ4x17QVXtRNuNuMkcNeapgWr5KbCcju1z2dqNhenhxwZ9jx5oaeK5oHHC3t2?cluster=devnet",
+      "slot": 526963223,
+      "confirmationStatus": "finalized"
+    },
+    "fund-3": {
+      "explorer": "https://explorer.solana.com/tx/5892viFtgaBs9ScUZ1DRVYDtmgdFL4QQHzk2835NfP19xDSWPWncwZjt4tnrVaMQhBAdYatXufWmUdDDYkbvh9J4?cluster=devnet",
+      "slot": 526963227,
+      "confirmationStatus": "finalized"
+    },
+    "card-3": {
+      "explorer": "https://explorer.solana.com/tx/2WKY9Rs18VHht4cPkwB8Gd1S6KbfFf6azJNFaAv2oRAd3uYXZJc9W7fDaetP9G6WMrYXLqy2SSy5yiYmFBW6DS8V?cluster=devnet",
+      "slot": 526963231,
+      "confirmationStatus": "finalized"
+    },
+    "deposit-3": {
+      "explorer": "https://explorer.solana.com/tx/4HfwpFnbeP8Zrqw9XKXwneMHJp69LyNVmdRsuPYyVQZGzBWC5RSNeHSf1SL42fjAb6J63b85GmmisiDJKyoM1zv6?cluster=devnet",
+      "slot": 526963250,
+      "confirmationStatus": "finalized"
+    },
+    "withdraw-partial": {
+      "explorer": "https://explorer.solana.com/tx/2uijbwRYPksxnDMExD2YBPRn4rQ6icuj1wCZ5nC4tNTV799PNSvPyFPi5pcm82TKLaYr7nQ4Uxg4tHJnNPWAMy74?cluster=devnet",
+      "slot": 526963258,
+      "confirmationStatus": "finalized"
+    },
+    "bind-pool": {
+      "explorer": "https://explorer.solana.com/tx/3gEZS3ZXfWa1KFpriwLDSbodFHe3SH9bf3gDe4MzuSuFhZ5dGmf7n2pygnnCrGf843Bf1HJAqfBGsZUaLBUCFg93?cluster=devnet",
+      "slot": 526963262,
+      "confirmationStatus": "finalized"
+    },
+    "swap-a-to-b": {
+      "explorer": "https://explorer.solana.com/tx/2Pexxc5uNjNTdktNs68b5im9QkFgAT4W61Y9MA7CaVTau7UqNX6csM6QXCACRcyvFj5FP8asQG39MnuuTJkG3XVW?cluster=devnet",
+      "slot": 526963273,
+      "confirmationStatus": "finalized"
+    },
+    "open-position": {
+      "explorer": "https://explorer.solana.com/tx/gK99bZWhZfnoraeSiT5iCPaLY1TZWDKZZEMYAHFjxF5ypqLJzp3Pg4KreF3fxguG1tyL9HQRwZAZAMbPAtgKZmt?cluster=devnet",
+      "slot": 526963284,
+      "confirmationStatus": "finalized"
+    },
+    "increase-position": {
+      "explorer": "https://explorer.solana.com/tx/48pPxq1UYZeyuF6vRvsf8JjGGFzpb9Ewyjp7s5L1R2wNep5y1d4XmVbWeMyTa1QJDVcXWsVVLbt4jeUpFrxEM4qj?cluster=devnet",
+      "slot": 526963297,
+      "confirmationStatus": "finalized"
+    },
+    "trade-with-open-position": {
+      "explorer": "https://explorer.solana.com/tx/65E5ZqoLzkCaFSCcq5YyRUcBxzQA4sfXqPPT4aLVafxEPnKRN4b5vktUy93cbmEwQ9XwYuoBgVXo7Wk61jkVTbTm?cluster=devnet",
+      "slot": 526963317,
+      "confirmationStatus": "finalized"
+    },
+    "collect-fees": {
+      "explorer": "https://explorer.solana.com/tx/4RCZXC2ssEerzhkdtBXDaWXXaxBMeHLjbhuXcmkvqinrrQPDk3DyvVZg2BSJPnkQx2R1TZvta2Tir17yEjRjeVWX?cluster=devnet",
+      "slot": 526963329,
+      "confirmationStatus": "finalized"
+    },
+    "close-position": {
+      "explorer": "https://explorer.solana.com/tx/5nz1VbTZhkQ5evZ9dcTQXj3wM38HzaaZgBtytuacBkgNSs7j7jn3UkwcNniE5So33M4mdoo1iPUnzPqWWJY3fpFE?cluster=devnet",
+      "slot": 526963350,
+      "confirmationStatus": "finalized"
+    },
+    "exit-and-sync": {
+      "explorer": "https://explorer.solana.com/tx/d4Hme6uy7kBk1HktYv68Agid9HHXBwKX9ThnnH5XzbVqFXYdCRPjULFuAnnSeUNRHRMKimoW2xZrGv4Do8hSV4f?cluster=devnet",
+      "slot": 526963361,
+      "confirmationStatus": "finalized"
+    },
+    "withdraw-all": {
+      "explorer": "https://explorer.solana.com/tx/5x74ikw123aXhD6tdaXnxpEu8Dqs4Xksk1fuvzbEaPovVsdb1yGYsSJstZHq3U8kPmQMfs2oMzZQbY1m8Zfn6TGT?cluster=devnet",
+      "slot": 526963368,
+      "confirmationStatus": "finalized"
+    }
+  },
+  "programData": "En82KBRGMjGAvRMKXZ1TxxbvKp6Yxqy4etVvs1zdxX8X",
+  "binarySha256": "effb41a38d606d4e82eeb713faa30d2527106c0d83cf3ae5f49456397dd9b3c1",
+  "binaryBytes": 490104,
+  "build": "https://github.com/kqanami/AntiMatter/actions/runs/46051870755",
+  "poolConfig": {
+    "address": "CD4aJtX11cqTCAc83nxSPkkh5JW2yjD6uwHeovjqQ1qu",
+    "mint0": "CYiTowQS7fps8fmmiez81Xod1vVNtoS8mgSuQKD5qGQy",
+    "mint1": "GJhv8d2aL9vAUD32b56rqsSrhGcT6JBfXQEAUW7Uyk2T",
+    "tickSpacing": 60,
+    "tradeFeeMillionths": 2500,
+    "seedPosition": "6w2GNTxiNTP15yNLXyNdMD3vuxkrtfMUK8mBrfFFz4bE"
+  }
+}

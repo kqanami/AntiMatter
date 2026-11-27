@@ -17,3 +17,5 @@ pnpm desktop
 - [История и декодирование событий](history.ts)
 - [Подготовка Vault и выдача тестовых токенов](demo.ts)
 - [Условие курса и пример](https://github.com/0xnurda/vault-dev/commit/0da0a3b)
+
+По умолчанию страница открывает [демонстрационный Vault в Devnet](https://explorer.solana.com/address/A3ryVyLWbjSpcEtCajscu8q74HeSSg3z5EiM2oUZmXs5?cluster=devnet). Браузерная проверка подтвердила чтение живого состояния: 573,412176 TOKEN_A, 574 shares, режим «Обычный». Клиентская проверка прочитала события депозита и вывода из истории карточки. [Транзакции и итоговое состояние](../../verification/vault-devnet.json).
