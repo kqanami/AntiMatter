@@ -24,7 +24,8 @@
     "vault:pool": "tsx learning/week-11/create-pool.ts",
     "vault:seed": "tsx learning/week-11/seed-pool.ts",
     "vault:market": "tsx learning/week-13/market-cli.ts",
-    "vault:demo": "tsx learning/week-14/demo.ts"
+    "vault:demo": "tsx learning/week-14/demo.ts",
+    "vault:verify-admin": "tsx learning/week-14/verify-admin.ts"
   },
   "dependencies": {
     "@anchor-lang/core": "1.2.0",
