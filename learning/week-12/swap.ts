@@ -5,7 +5,7 @@ import {SystemProgram} from '@solana/web3.js';
 import {PoolInfoLayout, PoolUtils, getPdaExBitmapAccount} from '@raydium-io/raydium-sdk-v2';
 import BN from 'bn.js';
 import {ata, CLMM_PROGRAM, ix, ro, rw, u64, MAX_U64, MEMO_PROGRAM, type VaultState} from '../week-09/client';
-import {raydiumClient} from '../week-11/devnet';
+import {raydiumClient} from '../week-11/raydium';
 
 export async function readPool(connection: Connection, address: PublicKey) {
   const account = await connection.getAccountInfo(address, 'confirmed');

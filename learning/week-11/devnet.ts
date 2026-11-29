@@ -1,7 +1,6 @@
 import {readFile, mkdir, writeFile, rename} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {Keypair, Transaction} from '@solana/web3.js';
-import {Raydium, DEV_API_URLS} from '@raydium-io/raydium-sdk-v2';
 import {assertDevnet, devnetConnection, submit} from '../week-09/client';
 
 export async function cliContext() {
@@ -17,12 +16,7 @@ export async function cliContext() {
     submit(connection, wallet.publicKey, instructions, sign, extra)};
 }
 
-export function raydiumClient(connection: ReturnType<typeof devnetConnection>, owner?: Keypair) {
-  return Raydium.load({
-    owner, connection, cluster: 'devnet', urlConfigs: DEV_API_URLS,
-    disableFeatureCheck: true, disableLoadToken: true, blockhashCommitment: 'confirmed',
-  });
-}
+export {raydiumClient} from './raydium';
 
 export async function readJson<T>(path: string): Promise<T | undefined> {
   try {

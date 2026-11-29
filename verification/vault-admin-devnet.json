@@ -1,0 +1,149 @@
+{
+  "vault": "D2uGMtZv1YxwL49dvX4n2L9gVAS6uTn8W53K8W8enmzd",
+  "admin": "5YvQDongLWv8NkUQfTqxPRYhSn87MuhVEXHwZL2UDBvj",
+  "steps": [
+    {
+      "step": "Карточка пользователя",
+      "signature": "3DBAMGdqcQESSfu1CPTHz8RXpD2gCMQBZvrAJfQF7Fgr9S8DYDBtathJTW3WiEsYxrpHXv9eu6nRTPqJ3RkSFHvm",
+      "explorer": "https://explorer.solana.com/tx/3DBAMGdqcQESSfu1CPTHz8RXpD2gCMQBZvrAJfQF7Fgr9S8DYDBtathJTW3WiEsYxrpHXv9eu6nRTPqJ3RkSFHvm?cluster=devnet"
+    },
+    {
+      "step": "Депозит 1000 TOKEN_A",
+      "signature": "4mvHGdJbVZR4sgfPrVanULauZAX5rsy8fM1htFfNnsPLyXd4SPrsmrc2vZ9ekfYqmeYtUjR5Zro5cRuyVW7HyYXd",
+      "explorer": "https://explorer.solana.com/tx/4mvHGdJbVZR4sgfPrVanULauZAX5rsy8fM1htFfNnsPLyXd4SPrsmrc2vZ9ekfYqmeYtUjR5Zro5cRuyVW7HyYXd?cluster=devnet"
+    },
+    {
+      "step": "Привязка пула Raydium CLMM",
+      "signature": "4AQpR1dLjHtrGSYWfkfKB7aPxgRjgMTN6efpw88ZZ2a9aMCs1obGJwtVk2SDP9zXG92zeF79j2HAwdyVvhPBja9j",
+      "explorer": "https://explorer.solana.com/tx/4AQpR1dLjHtrGSYWfkfKB7aPxgRjgMTN6efpw88ZZ2a9aMCs1obGJwtVk2SDP9zXG92zeF79j2HAwdyVvhPBja9j?cluster=devnet"
+    },
+    {
+      "step": "Обмен TOKEN_A → TOKEN_B",
+      "signature": "k7sTnVphobBqhGkDhPJPKfnap3WPGmHvHngQHGKnBcxnwNN15KPHUrxZPQ11fygJsPJHD9svNxX1txLT2MDjooN",
+      "explorer": "https://explorer.solana.com/tx/k7sTnVphobBqhGkDhPJPKfnap3WPGmHvHngQHGKnBcxnwNN15KPHUrxZPQ11fygJsPJHD9svNxX1txLT2MDjooN?cluster=devnet",
+      "detail": "445.5 A, минимум 421.223781 B"
+    },
+    {
+      "step": "Открытие позиции",
+      "signature": "j1JrTC9GK11xEmQniysAtMngonZVzGwXRXgAq9GxVzYW8kjApf1wbkZANdkG8LAq2G3nEsFPfL5bvuVWEuNRBBH",
+      "explorer": "https://explorer.solana.com/tx/j1JrTC9GK11xEmQniysAtMngonZVzGwXRXgAq9GxVzYW8kjApf1wbkZANdkG8LAq2G3nEsFPfL5bvuVWEuNRBBH?cluster=devnet",
+      "detail": "0.8504…0.9822 B за A, ~414.396923 A + 412.714209 B"
+    },
+    {
+      "step": "Обмен трейдера #1",
+      "signature": "3RAdDkA1bCk6H9J3LUWBgXmgtktxuLt9fGiJ8KmjfdeqxUGF8v2DJZ97nddRXVDUTbgmLYE2N72Y6pjSMwf5289",
+      "explorer": "https://explorer.solana.com/tx/3RAdDkA1bCk6H9J3LUWBgXmgtktxuLt9fGiJ8KmjfdeqxUGF8v2DJZ97nddRXVDUTbgmLYE2N72Y6pjSMwf5289?cluster=devnet",
+      "detail": "50 token"
+    },
+    {
+      "step": "Обмен трейдера #2",
+      "signature": "21bjf3Wtoe4C1JYMXfC1RnmCdNTcPe2XvgciquwHewCQuiEqyre8D2MaaD61w4NE5sSg2SFUHS7fd67qamKtLFYT",
+      "explorer": "https://explorer.solana.com/tx/21bjf3Wtoe4C1JYMXfC1RnmCdNTcPe2XvgciquwHewCQuiEqyre8D2MaaD61w4NE5sSg2SFUHS7fd67qamKtLFYT?cluster=devnet",
+      "detail": "50 token"
+    },
+    {
+      "step": "Обмен трейдера #3",
+      "signature": "4wJX8EXiYcrVkWFr4xXLd1mzGfjdNEQnQM43rXWTPqWieo44y2HyB2a5CffXBCvbrLwJKuXTLFwkYDFhhLtqQH7y",
+      "explorer": "https://explorer.solana.com/tx/4wJX8EXiYcrVkWFr4xXLd1mzGfjdNEQnQM43rXWTPqWieo44y2HyB2a5CffXBCvbrLwJKuXTLFwkYDFhhLtqQH7y?cluster=devnet",
+      "detail": "50 token"
+    },
+    {
+      "step": "Обмен трейдера #4",
+      "signature": "4RNJTsSPBtaFXDuiBU6cFBvUhHBkwDVNMA4QwV26gZDSdxHGWLH9kC5hCFG9wqhe8FEhAkUrNqZMYRJ1hpCyGZJy",
+      "explorer": "https://explorer.solana.com/tx/4RNJTsSPBtaFXDuiBU6cFBvUhHBkwDVNMA4QwV26gZDSdxHGWLH9kC5hCFG9wqhe8FEhAkUrNqZMYRJ1hpCyGZJy?cluster=devnet",
+      "detail": "50 token"
+    },
+    {
+      "step": "Сбор комиссий",
+      "signature": "4gaMxHv4wWSHzXr4UGvRTMCgqgUWAWK9dRjCQ75eX1dsRqn9fJN8qtx4MVCyWw2BtaDHDDznREK6ETdRx1xcuMA5",
+      "explorer": "https://explorer.solana.com/tx/4gaMxHv4wWSHzXr4UGvRTMCgqgUWAWK9dRjCQ75eX1dsRqn9fJN8qtx4MVCyWw2BtaDHDDznREK6ETdRx1xcuMA5?cluster=devnet"
+    },
+    {
+      "step": "Закрытие позиции",
+      "signature": "25z7gF5G7GGBgkND17KdjMvtC3ENQgftLmSe5bU9pHEMSUEwbu2XH8Mnd8GhVuJ2dRfLs6KVY3FsCSqUHp3VZbLj",
+      "explorer": "https://explorer.solana.com/tx/25z7gF5G7GGBgkND17KdjMvtC3ENQgftLmSe5bU9pHEMSUEwbu2XH8Mnd8GhVuJ2dRfLs6KVY3FsCSqUHp3VZbLj?cluster=devnet"
+    },
+    {
+      "step": "Выход из рынка",
+      "signature": "3HXyQfcea1pfbiRZENsFQPaPzf6qNqX3tXoAcVxEBCNLquw3cB3Mu1HsY3y3qVrSCMSguFAdoDURHjokuhhjxqTh",
+      "explorer": "https://explorer.solana.com/tx/3HXyQfcea1pfbiRZENsFQPaPzf6qNqX3tXoAcVxEBCNLquw3cB3Mu1HsY3y3qVrSCMSguFAdoDURHjokuhhjxqTh?cluster=devnet",
+      "detail": "430.170459 B → A"
+    },
+    {
+      "step": "Вывод 10% долей",
+      "signature": "3TPFsNuWREZgsLigBai3CWr5MwfRhD7CccRu6n1UhNwChKdayJsvyrFjKvDCXGEeF31P5zvh911RXFGgjKU5Mwas",
+      "explorer": "https://explorer.solana.com/tx/3TPFsNuWREZgsLigBai3CWr5MwfRhD7CccRu6n1UhNwChKdayJsvyrFjKvDCXGEeF31P5zvh911RXFGgjKU5Mwas?cluster=devnet",
+      "detail": "99 shares → ~98.726413 A"
+    }
+  ],
+  "fees": {
+    "tokenA": "0.113255",
+    "tokenB": "0.113255"
+  },
+  "final": {
+    "assets": "888.537722",
+    "supply": "891",
+    "inMarket": false,
+    "sharePrice": "0.997237"
+  },
+  "pool": "6Rrdr9V4YUUb22HosDAvKhHHGfnNEX6dXhxBKJ3vjdVJ",
+  "tokenA": "2hJLDeLbbMSiULtpxpMnqzhNX1Dv3D7D4QXXX6saXpWQ",
+  "tokenB": "DewKGncUL3XgcKRim7fs1vKc6NY6xVTSsYRVPzCgCReD",
+  "ui": {
+    "note": "Тот же сценарий через кнопки vault.html: подпись тестовым кошельком-администратором в браузере (localhost), Devnet.",
+    "vault": "Ec29bCHxSkpNj6DCjTDkU2ChKpksYkmNyUPRXpRWT5NU",
+    "admin": "BEDzxTWNZaEYX9TL5tjWVSLuMDyvytHf2FvzYirgNnQh",
+    "steps": [
+      {
+        "step": "Создание Vault (CLI vault:demo setup)",
+        "signature": "4PbwERep4aTRq3mf5mTD8UVxPT4FkzGzpYvPYfRTsnxqRPsLC91VzVdxLiTibTnDsGyWTzijVxyMkKU8o7vmBtkm",
+        "explorer": "https://explorer.solana.com/tx/4PbwERep4aTRq3mf5mTD8UVxPT4FkzGzpYvPYfRTsnxqRPsLC91VzVdxLiTibTnDsGyWTzijVxyMkKU8o7vmBtkm?cluster=devnet"
+      },
+      {
+        "step": "Создать карточку",
+        "signature": "4A878cTznN3z2mH6Vd65gARVnQ1YzsQrbBHeczJHYcqHWA5cRzcnFQ1BArn4XG3fAYFq7s4Zp2QCUHoJFV5HSrbE",
+        "explorer": "https://explorer.solana.com/tx/4A878cTznN3z2mH6Vd65gARVnQ1YzsQrbBHeczJHYcqHWA5cRzcnFQ1BArn4XG3fAYFq7s4Zp2QCUHoJFV5HSrbE?cluster=devnet"
+      },
+      {
+        "step": "Внести 1000 TOKEN_A",
+        "signature": "2BKzrWXfVrooSsuYjP2Tt6U7xk9mgxYExYp3mecg6Ht2CKAznZstTAx7vbUaiHT8Fjs7uEzSVbuJxnxDMEw3LiAb",
+        "explorer": "https://explorer.solana.com/tx/2BKzrWXfVrooSsuYjP2Tt6U7xk9mgxYExYp3mecg6Ht2CKAznZstTAx7vbUaiHT8Fjs7uEzSVbuJxnxDMEw3LiAb?cluster=devnet"
+      },
+      {
+        "step": "Привязать пул",
+        "signature": "24PzTrsnXkxJ1PwgUbLR9SAPnKoxZpQdt7ZLWn2DtXN6UZ6TaFy17J1bQesbj8k5PaTDC5rvJUEgKHGCmiiSBTwY",
+        "explorer": "https://explorer.solana.com/tx/24PzTrsnXkxJ1PwgUbLR9SAPnKoxZpQdt7ZLWn2DtXN6UZ6TaFy17J1bQesbj8k5PaTDC5rvJUEgKHGCmiiSBTwY?cluster=devnet"
+      },
+      {
+        "step": "Обмен",
+        "signature": "2oPBjurkhrrajXxwoKxS4kiGJAckiakXy8xFeyLFZTuB6AMcd5pHjCPAhtwpgCkwCkfggpnzs4MLLtJWLBYjSUiC",
+        "explorer": "https://explorer.solana.com/tx/2oPBjurkhrrajXxwoKxS4kiGJAckiakXy8xFeyLFZTuB6AMcd5pHjCPAhtwpgCkwCkfggpnzs4MLLtJWLBYjSUiC?cluster=devnet"
+      },
+      {
+        "step": "Открыть позицию ±7%",
+        "signature": "3U7cUXoWgpEG4N9eoQSJMr1xziDVJk6ghEMguLH2G5CV3jL1pzkfijmvTd88AQ6VnLzvnmCnNzkbQXpLzT53t7ew",
+        "explorer": "https://explorer.solana.com/tx/3U7cUXoWgpEG4N9eoQSJMr1xziDVJk6ghEMguLH2G5CV3jL1pzkfijmvTd88AQ6VnLzvnmCnNzkbQXpLzT53t7ew?cluster=devnet"
+      },
+      {
+        "step": "Собрать комиссии",
+        "signature": "5QcsALKN2LrGsepwooUbe2iTuoYLs7tMp8nagNfPPRvaH9wAV6VBdQN87v89jtj7MahMjUrkb4dHWeE95uri3xNC",
+        "explorer": "https://explorer.solana.com/tx/5QcsALKN2LrGsepwooUbe2iTuoYLs7tMp8nagNfPPRvaH9wAV6VBdQN87v89jtj7MahMjUrkb4dHWeE95uri3xNC?cluster=devnet"
+      },
+      {
+        "step": "Закрыть позицию",
+        "signature": "3CoPY64HXSqUYxq7qzBhMnXCJP1k98EAhgsH7EBybxAEiKM7aVCNccAUbsfup2uqdoqZAHcq98pRuMGKd8zUAdRM",
+        "explorer": "https://explorer.solana.com/tx/3CoPY64HXSqUYxq7qzBhMnXCJP1k98EAhgsH7EBybxAEiKM7aVCNccAUbsfup2uqdoqZAHcq98pRuMGKd8zUAdRM?cluster=devnet"
+      },
+      {
+        "step": "Обмен + Синхронизация",
+        "signature": "2K2BfzALCg9wLKpCZ87Zm6RJUxaoMUxSgTc7n9Q2dDDe7s19xkxrjvweFYtLoqxABjuv8C9ejRR9ZE7PUMoUknPC",
+        "explorer": "https://explorer.solana.com/tx/2K2BfzALCg9wLKpCZ87Zm6RJUxaoMUxSgTc7n9Q2dDDe7s19xkxrjvweFYtLoqxABjuv8C9ejRR9ZE7PUMoUknPC?cluster=devnet"
+      },
+      {
+        "step": "Вывести 200 shares",
+        "signature": "54Tej7jjATGPRghiEsH6FLVur7uBX29MYzUjqGar5DwV1J4vfz2kmAdwQo2B9WPKwZdyPQwDysmsZiFtUFF2qxJe",
+        "explorer": "https://explorer.solana.com/tx/54Tej7jjATGPRghiEsH6FLVur7uBX29MYzUjqGar5DwV1J4vfz2kmAdwQo2B9WPKwZdyPQwDysmsZiFtUFF2qxJe?cluster=devnet"
+      }
+    ]
+  }
+}
