@@ -1,29 +1,41 @@
 import '../../src/polyfills';
-import {StrictMode, useEffect, useState, type FormEvent, type ReactNode} from 'react';
+import {lazy, StrictMode, Suspense, useEffect, useState, type FormEvent, type ReactNode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {PublicKey, LAMPORTS_PER_SOL, type Transaction} from '@solana/web3.js';
+import {PublicKey, LAMPORTS_PER_SOL, type Keypair, type Transaction} from '@solana/web3.js';
 import {
   DEFAULT_KEY, VAULT_PROGRAM, ata, assertDevnet, cardAddress, cardInstructions, closeCardIx,
-  depositInstructions, devnetConnection, explorer, pauseIx, shareMintAddress, snapshot, submit, syncIx,
+  depositInstructions, devnetConnection, explorer, shareMintAddress, snapshot, submit,
   withdrawInstructions,
 } from '../week-09/client';
 import {formatUnits, parseUnits, quoteDeposit, quoteWithdraw} from '../week-10/amounts';
 import {history, type Activity} from './history';
+import type {AdminTx} from './admin';
 import demo from './vault-config.json';
+
+// Панель администратора тянет Raydium SDK — грузим её только для администратора.
+const AdminPanel = lazy(() => import('./AdminPanel').then(m => ({default: m.AdminPanel})));
 import './style.css';
 
 type Wallet = {
   isPhantom?: boolean;
-  publicKey?: PublicKey;
-  connect(): Promise<{publicKey: PublicKey}>;
+  isSolflare?: boolean;
+  publicKey?: PublicKey | null;
+  connect(): Promise<{publicKey?: PublicKey} | boolean | void>;
   disconnect(): Promise<void>;
   signTransaction(tx: Transaction): Promise<Transaction>;
   on?(event: 'accountChanged' | 'disconnect', callback: (key?: PublicKey) => void): void;
   off?(event: 'accountChanged' | 'disconnect', callback: (key?: PublicKey) => void): void;
 };
 
-function phantom() {
-  return (window as Window & {phantom?: {solana?: Wallet}}).phantom?.solana;
+type WalletKind = 'phantom' | 'solflare';
+const WALLET_NAMES: Record<WalletKind, string> = {phantom: 'Phantom', solflare: 'Solflare'};
+
+/** Провайдеры кошельков в браузере: Phantom (window.phantom.solana) и Solflare (window.solflare). */
+function provider(kind: WalletKind): Wallet | undefined {
+  const w = window as Window & {phantom?: {solana?: Wallet}; solflare?: Wallet};
+  return kind === 'phantom'
+    ? (w.phantom?.solana?.isPhantom ? w.phantom.solana : undefined)
+    : (w.solflare?.isSolflare ? w.solflare : undefined);
 }
 
 const connection = devnetConnection(import.meta.env.VITE_VAULT_DEVNET_RPC);
@@ -52,6 +64,8 @@ function App() {
   const [side, setSide] = useState<'deposit' | 'withdraw'>('deposit');
   const [input, setInput] = useState('');
   const [all, setAll] = useState(false);
+  const [walletKind, setWalletKind] = useState<WalletKind>('phantom');
+  const phantom = () => provider(walletKind);
   const pairMint = data?.pairMint.toBase58();
   const assetMint = data?.mint.toBase58();
 
@@ -70,7 +84,7 @@ function App() {
       wallet?.off?.('accountChanged', changed);
       wallet?.off?.('disconnect', disconnected);
     };
-  }, []);
+  }, [walletKind]);
 
   useEffect(() => {
     if (!vault) return;
@@ -180,11 +194,11 @@ function App() {
     }
   }
 
-  async function toggleWallet() {
+  async function toggleWallet(kind: WalletKind = walletKind) {
     setActionError('');
-    const wallet = phantom();
-    if (!wallet?.isPhantom) {
-      setActionError('Phantom не найден. Откройте страницу в Chrome с кошельком Phantom и выберите Solana Devnet.');
+    const wallet = provider(kind);
+    if (!wallet) {
+      setActionError(`${WALLET_NAMES[kind]} не найден. Установите расширение ${WALLET_NAMES[kind]} и выберите сеть Solana Devnet.`);
       return;
     }
     try {
@@ -194,7 +208,10 @@ function App() {
         setUser(null);
       } else {
         const result = await wallet.connect();
-        setUser(new PublicKey(result.publicKey.toString()));
+        const key = (typeof result === 'object' && result?.publicKey) || wallet.publicKey;
+        if (!key) throw new Error('Кошелёк не вернул публичный ключ.');
+        setWalletKind(kind);
+        setUser(new PublicKey(key.toString()));
       }
       setData(null);
       setActivity([]);
@@ -206,27 +223,30 @@ function App() {
     }
   }
 
-  async function transact(instructions: Parameters<typeof submit>[2]) {
-    if (!vault || !user || busy) return;
+  /** Подписать и отправить транзакцию; true — подтверждена. */
+  async function transact(instructions: Parameters<typeof submit>[2], extra: Keypair[] = []): Promise<boolean> {
+    if (!vault || !user || busy) return false;
     const wallet = phantom();
     if (!wallet?.publicKey || !user.equals(new PublicKey(wallet.publicKey.toString()))) {
-      setActionError('Подключите текущий кошелёк Phantom ещё раз.');
-      return;
+      setActionError(`Подключите текущий кошелёк ${WALLET_NAMES[walletKind]} ещё раз.`);
+      return false;
     }
     setBusy(true);
     setActionError('');
     setSignature('');
     try {
       await assertDevnet(connection);
-      const confirmed = await submit(connection, user, instructions, tx => wallet.signTransaction(tx));
+      const confirmed = await submit(connection, user, instructions, tx => wallet.signTransaction(tx), extra);
       setSignature(confirmed);
       setInput('');
       setAll(false);
       setRevision(n => n + 1);
+      return true;
     } catch (cause) {
       const message = describe(cause);
       const details = (cause as {logs?: string[]})?.logs?.find(line => line.includes('Error Message:'));
       setActionError(details?.split('Error Message: ')[1] ?? message);
+      return false;
     } finally {
       setBusy(false);
     }
@@ -244,7 +264,7 @@ function App() {
 
   return <main className="shell">
     <header className="bar">
-      <a href="/learning.html">ANTIMATTER</a>
+      <a href="learning.html">ANTIMATTER</a>
       <span>Solana Devnet</span>
     </header>
     <h1>Vault</h1>
@@ -283,9 +303,12 @@ function App() {
       <section aria-labelledby="account-title">
         <div className="section-title">
           <h2 id="account-title">Мой кошелёк</h2>
-          <button type="button" className="secondary" onClick={() => void toggleWallet()} disabled={busy}>
-            {user ? 'Отключить' : 'Подключить Phantom'}
-          </button>
+          {user ? <button type="button" className="secondary" onClick={() => void toggleWallet()} disabled={busy}>
+            Отключить {WALLET_NAMES[walletKind]}
+          </button> : <div className="inline">
+            <button type="button" className="secondary" onClick={() => void toggleWallet('phantom')} disabled={busy}>Phantom</button>
+            <button type="button" className="secondary" onClick={() => void toggleWallet('solflare')} disabled={busy}>Solflare</button>
+          </div>}
         </div>
         {user && <>
           <code className="address">{user.toBase58()}</code>
@@ -322,18 +345,10 @@ function App() {
         </>}
       </section>
 
-      {admin && <section aria-labelledby="admin-title">
-        <h2 id="admin-title">Управление</h2>
-        <div className="inline">
-          <button type="button" className="secondary" disabled={busy}
-            onClick={() => void transact([pauseIx(vault, data.admin, !data.paused)])}>
-            {data.paused ? 'Возобновить депозиты' : 'Приостановить депозиты'}
-          </button>
-          {linkedPool && <button type="button" className="secondary"
-            disabled={busy || !data.inMarket || !data.positionMint.equals(DEFAULT_KEY)}
-            onClick={() => void transact([syncIx(vault, data)])}>Синхронизировать Vault</button>}
-        </div>
-      </section>}
+      {admin && <Suspense fallback={<section><p role="status">Загружаем панель администратора…</p></section>}>
+        <AdminPanel connection={connection} vault={vault} state={data} busy={busy} revision={revision}
+          run={(tx: AdminTx) => transact(tx.instructions, tx.signers)} />
+      </Suspense>}
 
       {user && <section aria-labelledby="history-title">
         <h2 id="history-title">История операций</h2>

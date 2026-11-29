@@ -40,3 +40,7 @@ dd { margin: .3rem 0 0; overflow-wrap: anywhere; font-size: 1.15rem; font-weight
 .activity { padding: 0; list-style: none; }
 .activity li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding: .6rem 0; }
 @media (max-width: 34rem) { .inline { flex-wrap: wrap; } }
+.admin h3 { margin: 1.25rem 0 .6rem; font-size: 1.1rem; }
+.admin .order label { margin-top: .6rem; }
+.admin input.narrow { flex: 0 0 4.5rem; }
+.admin .inline { flex-wrap: wrap; }
