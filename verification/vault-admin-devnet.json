@@ -88,5 +88,62 @@
   },
   "pool": "6Rrdr9V4YUUb22HosDAvKhHHGfnNEX6dXhxBKJ3vjdVJ",
   "tokenA": "2hJLDeLbbMSiULtpxpMnqzhNX1Dv3D7D4QXXX6saXpWQ",
-  "tokenB": "DewKGncUL3XgcKRim7fs1vKc6NY6xVTSsYRVPzCgCReD"
+  "tokenB": "DewKGncUL3XgcKRim7fs1vKc6NY6xVTSsYRVPzCgCReD",
+  "ui": {
+    "note": "Тот же сценарий через кнопки vault.html: подпись тестовым кошельком-администратором в браузере (localhost), Devnet.",
+    "vault": "Ec29bCHxSkpNj6DCjTDkU2ChKpksYkmNyUPRXpRWT5NU",
+    "admin": "BEDzxTWNZaEYX9TL5tjWVSLuMDyvytHf2FvzYirgNnQh",
+    "steps": [
+      {
+        "step": "Создание Vault (CLI vault:demo setup)",
+        "signature": "4PbwERep4aTRq3mf5mTD8UVxPT4FkzGzpYvPYfRTsnxqRPsLC91VzVdxLiTibTnDsGyWTzijVxyMkKU8o7vmBtkm",
+        "explorer": "https://explorer.solana.com/tx/4PbwERep4aTRq3mf5mTD8UVxPT4FkzGzpYvPYfRTsnxqRPsLC91VzVdxLiTibTnDsGyWTzijVxyMkKU8o7vmBtkm?cluster=devnet"
+      },
+      {
+        "step": "Создать карточку",
+        "signature": "4A878cTznN3z2mH6Vd65gARVnQ1YzsQrbBHeczJHYcqHWA5cRzcnFQ1BArn4XG3fAYFq7s4Zp2QCUHoJFV5HSrbE",
+        "explorer": "https://explorer.solana.com/tx/4A878cTznN3z2mH6Vd65gARVnQ1YzsQrbBHeczJHYcqHWA5cRzcnFQ1BArn4XG3fAYFq7s4Zp2QCUHoJFV5HSrbE?cluster=devnet"
+      },
+      {
+        "step": "Внести 1000 TOKEN_A",
+        "signature": "2BKzrWXfVrooSsuYjP2Tt6U7xk9mgxYExYp3mecg6Ht2CKAznZstTAx7vbUaiHT8Fjs7uEzSVbuJxnxDMEw3LiAb",
+        "explorer": "https://explorer.solana.com/tx/2BKzrWXfVrooSsuYjP2Tt6U7xk9mgxYExYp3mecg6Ht2CKAznZstTAx7vbUaiHT8Fjs7uEzSVbuJxnxDMEw3LiAb?cluster=devnet"
+      },
+      {
+        "step": "Привязать пул",
+        "signature": "24PzTrsnXkxJ1PwgUbLR9SAPnKoxZpQdt7ZLWn2DtXN6UZ6TaFy17J1bQesbj8k5PaTDC5rvJUEgKHGCmiiSBTwY",
+        "explorer": "https://explorer.solana.com/tx/24PzTrsnXkxJ1PwgUbLR9SAPnKoxZpQdt7ZLWn2DtXN6UZ6TaFy17J1bQesbj8k5PaTDC5rvJUEgKHGCmiiSBTwY?cluster=devnet"
+      },
+      {
+        "step": "Обмен",
+        "signature": "2oPBjurkhrrajXxwoKxS4kiGJAckiakXy8xFeyLFZTuB6AMcd5pHjCPAhtwpgCkwCkfggpnzs4MLLtJWLBYjSUiC",
+        "explorer": "https://explorer.solana.com/tx/2oPBjurkhrrajXxwoKxS4kiGJAckiakXy8xFeyLFZTuB6AMcd5pHjCPAhtwpgCkwCkfggpnzs4MLLtJWLBYjSUiC?cluster=devnet"
+      },
+      {
+        "step": "Открыть позицию ±7%",
+        "signature": "3U7cUXoWgpEG4N9eoQSJMr1xziDVJk6ghEMguLH2G5CV3jL1pzkfijmvTd88AQ6VnLzvnmCnNzkbQXpLzT53t7ew",
+        "explorer": "https://explorer.solana.com/tx/3U7cUXoWgpEG4N9eoQSJMr1xziDVJk6ghEMguLH2G5CV3jL1pzkfijmvTd88AQ6VnLzvnmCnNzkbQXpLzT53t7ew?cluster=devnet"
+      },
+      {
+        "step": "Собрать комиссии",
+        "signature": "5QcsALKN2LrGsepwooUbe2iTuoYLs7tMp8nagNfPPRvaH9wAV6VBdQN87v89jtj7MahMjUrkb4dHWeE95uri3xNC",
+        "explorer": "https://explorer.solana.com/tx/5QcsALKN2LrGsepwooUbe2iTuoYLs7tMp8nagNfPPRvaH9wAV6VBdQN87v89jtj7MahMjUrkb4dHWeE95uri3xNC?cluster=devnet"
+      },
+      {
+        "step": "Закрыть позицию",
+        "signature": "3CoPY64HXSqUYxq7qzBhMnXCJP1k98EAhgsH7EBybxAEiKM7aVCNccAUbsfup2uqdoqZAHcq98pRuMGKd8zUAdRM",
+        "explorer": "https://explorer.solana.com/tx/3CoPY64HXSqUYxq7qzBhMnXCJP1k98EAhgsH7EBybxAEiKM7aVCNccAUbsfup2uqdoqZAHcq98pRuMGKd8zUAdRM?cluster=devnet"
+      },
+      {
+        "step": "Обмен + Синхронизация",
+        "signature": "2K2BfzALCg9wLKpCZ87Zm6RJUxaoMUxSgTc7n9Q2dDDe7s19xkxrjvweFYtLoqxABjuv8C9ejRR9ZE7PUMoUknPC",
+        "explorer": "https://explorer.solana.com/tx/2K2BfzALCg9wLKpCZ87Zm6RJUxaoMUxSgTc7n9Q2dDDe7s19xkxrjvweFYtLoqxABjuv8C9ejRR9ZE7PUMoUknPC?cluster=devnet"
+      },
+      {
+        "step": "Вывести 200 shares",
+        "signature": "54Tej7jjATGPRghiEsH6FLVur7uBX29MYzUjqGar5DwV1J4vfz2kmAdwQo2B9WPKwZdyPQwDysmsZiFtUFF2qxJe",
+        "explorer": "https://explorer.solana.com/tx/54Tej7jjATGPRghiEsH6FLVur7uBX29MYzUjqGar5DwV1J4vfz2kmAdwQo2B9WPKwZdyPQwDysmsZiFtUFF2qxJe?cluster=devnet"
+      }
+    ]
+  }
 }
