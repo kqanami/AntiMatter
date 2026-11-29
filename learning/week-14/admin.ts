@@ -134,6 +134,36 @@ export async function planOpen(connection: Connection, vault: PublicKey, state: 
 
 export type OpenPlan = Awaited<ReturnType<typeof planOpen>>;
 
+/**
+ * Сколько токенов обменять, чтобы пропорция A/B подошла к диапазону ±percent.
+ * Позиция CLMM требует оба токена в соотношении, которое зависит от положения цены в диапазоне.
+ * Возвращает направление и сумму во входящем токене (A→B не больше 50% — ограничение программы).
+ */
+export async function suggestBalance(connection: Connection, state: VaultState, market: Market, percent: number) {
+  if (!market.pool) throw new Error('Сначала привяжите пул.');
+  const pool = await readPool(connection, state.pool);
+  const {lower, upper} = rangeTicks(pool.tickCurrent, percent, pool.tickSpacing);
+  const probe = LiquidityMath.getAmountsFromLiquidity(
+    pool.sqrtPriceX64, SqrtPriceMath.getSqrtPriceX64FromTick(lower), SqrtPriceMath.getSqrtPriceX64FromTick(upper),
+    new BN('1000000000000'), true,
+  );
+  const aIs0 = pool.mintA.equals(state.mint);
+  const price = Number(priceAInB(pool, aIs0, pool.sqrtPriceX64).toString()); // B за 1 A
+  const [needA, needB] = aIs0 ? [Number(probe.amountA), Number(probe.amountB)] : [Number(probe.amountB), Number(probe.amountA)];
+  const shareB = needB / (needA * price + needB); // доля стоимости позиции в токене B
+  const a = Number(market.a);
+  const b = Number(market.b);
+  const totalInB = a * price + b;
+  const diffB = totalInB * shareB - b; // >0 — не хватает B
+  if (Math.abs(diffB) < totalInB * 0.005) return null;
+  if (diffB > 0) {
+    const amount = BigInt(Math.floor(Math.min(diffB / price, a / 2)));
+    return amount > 0n ? {aToB: true, amount} : null;
+  }
+  const amount = BigInt(Math.floor(Math.min(-diffB, b)));
+  return amount > 0n ? {aToB: false, amount} : null;
+}
+
 export async function openPosition(connection: Connection, vault: PublicKey, state: VaultState, plan: OpenPlan): Promise<AdminTx> {
   const {instruction, mint} = await buildOpenPosition(
     connection, vault, state, plan.lower, plan.upper, plan.liquidity, plan.max0, plan.max1,
